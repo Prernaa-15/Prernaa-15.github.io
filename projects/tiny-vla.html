@@ -7,26 +7,28 @@
 <meta name="description" content="Small VLA study: VL pre-training on grounding, action branch from scratch, LoRA vs frozen vs full fine-tuning, multi-embodiment conditioning, data-mix study, world-action model for action selection.">
 <meta property="og:title" content="TinyVLA: one model, two robot arms">
 <meta property="og:description" content="Small VLA study: VL pre-training on grounding, action branch from scratch, LoRA vs frozen vs full fine-tuning, multi-embodiment conditioning, data-mix study, world-action model for action selection.">
+<meta name="theme-color" content="#0b0f14">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav class="nav" aria-label="Main"><div class="wrap">
-  <a class="brand" href="../index.html"><span class="mark">PK</span>Prerna Khobragade</a>
-  <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
-  <ul id="menu"><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#research">Research</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#notes">Notes</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
-</div></nav>
+<div class="spotlight" aria-hidden="true"></div>
+<header class="topbar"><div class="in">
+  <a class="brand" href="../index.html"><i>PK</i>Prerna Khobragade</a>
+  <nav aria-label="Main"><a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a><a href="../index.html#coursework">Coursework</a><a href="https://github.com/Prernaa-15" target="_blank" rel="noopener">GitHub</a></nav>
+</div></header>
 <main id="main">
-<header class="article-head"><div class="wrap">
+<header class="article-head">
+  <a class="back" href="../index.html#projects"><span>←</span> All projects</a>
   <div class="kicker">Vision-language-action · built December 2026</div>
   <h1>TinyVLA</h1>
   <p class="sub">One vision-language-action model that drives a 2-joint and a 3-joint arm from camera images and instructions. Built small enough to run every ablation on a laptop CPU, with every run tracked by seed, config and data hash.</p>
   <dl class="meta"><div><dt>Built by</dt><dd>Prerna Khobragade (solo)</dd></div><div><dt>Tools</dt><dd>PyTorch, MuJoCo rendering</dd></div><div><dt>Reproduce</dt><dd><code>python run_experiments.py</code></dd></div><div><dt>Code</dt><dd><a href="https://github.com/Prernaa-15/tiny-vla">github.com/Prernaa-15/tiny-vla</a></dd></div></dl>
-</div></header>
-<div class="wrap article">
+</header>
+<div class="article">
   <nav class="toc" aria-label="On this page"><a href="#task">The task</a><a href="#model">The model</a><a href="#finetune">How to adapt the backbone</a><a href="#embodiment">One model, two action spaces</a><a href="#data">Data composition for a low-data robot</a><a href="#wam">World model for action selection: a negative result</a><a href="#debug">The first version failed</a><a href="#tracking">Experiment management</a><a href="#limits">What this is and isn’t</a></nav>
   <div class="prose">
 <div class="bignum">
@@ -84,9 +86,9 @@
 <p>This is a toy-scale study: 64×64 images, templated language, CPU training. It isn’t a claim about large VLAs. The point is the method, which carries over to real backbones such as OpenVLA or π0-style models: controlled ablations with seeds and confidence, explicit multi-embodiment conditioning, data-mix experiments, and honest reporting when an idea (here, world-model selection) doesn’t work yet.</p>
   </div>
 </div>
-<div class="wrap next"><a href="../index.html">← Home</a><a href="miniarm-lab.html">MiniArm-Lab →</a></div>
+<div class="next"><a href="../index.html">← Home</a><a href="miniarm-lab.html">MiniArm-Lab →</a></div>
 </main>
-<footer><div class="wrap"><span>© <span data-year></span> Prerna Khobragade · Mumbai</span><a href="mailto:prernakhobragade52@gmail.com">prernakhobragade52@gmail.com</a></div></footer>
+<footer class="page-foot">© <span data-year></span> Prerna Khobragade · <a href="mailto:prernakhobragade52@gmail.com">prernakhobragade52@gmail.com</a></footer>
 <script src="../assets/js/main.js" defer></script>
 </body>
 </html>

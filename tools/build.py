@@ -26,34 +26,36 @@ TEMPLATE = """<!DOCTYPE html>
 <meta name="description" content="{description}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
+<meta name="theme-color" content="#0b0f14">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav class="nav" aria-label="Main"><div class="wrap">
-  <a class="brand" href="../index.html"><span class="mark">PK</span>Prerna Khobragade</a>
-  <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
-  <ul id="menu"><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#research">Research</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#notes">Notes</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
-</div></nav>
+<div class="spotlight" aria-hidden="true"></div>
+<header class="topbar"><div class="in">
+  <a class="brand" href="../index.html"><i>PK</i>Prerna Khobragade</a>
+  <nav aria-label="Main"><a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a><a href="../index.html#coursework">Coursework</a><a href="https://github.com/Prernaa-15" target="_blank" rel="noopener">GitHub</a></nav>
+</div></header>
 <main id="main">
-<header class="article-head"><div class="wrap">
+<header class="article-head">
+  <a class="back" href="../index.html#projects"><span>←</span> All projects</a>
   <div class="kicker">{kicker}</div>
   <h1>{h1}</h1>
   <p class="sub">{sub}</p>
   {meta}
-</div></header>
-<div class="wrap article">
+</header>
+<div class="article">
   <nav class="toc" aria-label="On this page">{toc}</nav>
   <div class="prose">
 {body}
   </div>
 </div>
-<div class="wrap next"><a href="../index.html">← Home</a><a href="{next_href}">{next_label} →</a></div>
+<div class="next"><a href="../index.html">← Home</a><a href="{next_href}">{next_label} →</a></div>
 </main>
-<footer><div class="wrap"><span>© <span data-year></span> Prerna Khobragade · Mumbai</span><a href="mailto:prernakhobragade52@gmail.com">prernakhobragade52@gmail.com</a></div></footer>
+<footer class="page-foot">© <span data-year></span> Prerna Khobragade · <a href="mailto:prernakhobragade52@gmail.com">prernakhobragade52@gmail.com</a></footer>
 <script src="../assets/js/main.js" defer></script>
 </body>
 </html>
@@ -79,6 +81,16 @@ def build_one(src: Path):
     return dst
 
 
+def build_home():
+    import sys
+    sys.path.insert(0, str(Path(__file__).parent))
+    import home
+    out = home.render((ROOT / "content" / "home.html").read_text(encoding="utf-8"))
+    (ROOT / "index.html").write_text(out, encoding="utf-8")
+    return ROOT / "index.html"
+
+
 if __name__ == "__main__":
     for f in sorted((ROOT / "content").glob("*/*.html")):
         print("built", build_one(f).relative_to(ROOT))
+    print("built", build_home().relative_to(ROOT))

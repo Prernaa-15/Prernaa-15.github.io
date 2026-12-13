@@ -7,26 +7,28 @@
 <meta name="description" content="MuJoCo 2-link arm under gravity: standard data schema and physics-based validators, multiple-shooting system identification, fixed-seed benchmark with Wilson intervals, and a sim-to-real diagnosis tool.">
 <meta property="og:title" content="MiniArm-Lab: sim-to-real for a 2-link arm">
 <meta property="og:description" content="MuJoCo 2-link arm under gravity: standard data schema and physics-based validators, multiple-shooting system identification, fixed-seed benchmark with Wilson intervals, and a sim-to-real diagnosis tool.">
+<meta name="theme-color" content="#0b0f14">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav class="nav" aria-label="Main"><div class="wrap">
-  <a class="brand" href="../index.html"><span class="mark">PK</span>Prerna Khobragade</a>
-  <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
-  <ul id="menu"><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#research">Research</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#notes">Notes</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
-</div></nav>
+<div class="spotlight" aria-hidden="true"></div>
+<header class="topbar"><div class="in">
+  <a class="brand" href="../index.html"><i>PK</i>Prerna Khobragade</a>
+  <nav aria-label="Main"><a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a><a href="../index.html#coursework">Coursework</a><a href="https://github.com/Prernaa-15" target="_blank" rel="noopener">GitHub</a></nav>
+</div></header>
 <main id="main">
-<header class="article-head"><div class="wrap">
+<header class="article-head">
+  <a class="back" href="../index.html#projects"><span>←</span> All projects</a>
   <div class="kicker">Robotics systems · built December 2026</div>
   <h1>MiniArm-Lab</h1>
   <p class="sub">Why does a policy that works in simulation stop a few centimetres short on the real arm? A small, complete stack to find out: simulation, a validated data pipeline, system identification, benchmarking and diagnosis.</p>
   <dl class="meta"><div><dt>Built by</dt><dd>Prerna Khobragade (solo)</dd></div><div><dt>Tools</dt><dd>Python, MuJoCo, SciPy, PyTorch</dd></div><div><dt>Reproduce</dt><dd><code>python run_all.py</code></dd></div><div><dt>Code</dt><dd><a href="https://github.com/Prernaa-15/miniarm-lab">github.com/Prernaa-15/miniarm-lab</a></dd></div></dl>
-</div></header>
-<div class="wrap article">
+</header>
+<div class="article">
   <nav class="toc" aria-label="On this page"><a href="#question">The question</a><a href="#data">Data pipeline</a><a href="#sysid">System identification</a><a href="#benchmark">Benchmark</a><a href="#diagnosis">Diagnosing “stops short”</a><a href="#learning">Learning and ablation</a><a href="#bugs">What went wrong (and what it taught me)</a><a href="#next">Limits and next steps</a></nav>
   <div class="prose">
 <div class="bignum">
@@ -84,9 +86,9 @@
 <p>The “real” arm is a simulator with hidden parameters, so the next step is to run the same pipeline on a physical arm, such as the Makerspace capstone arm I mentor. The one-step world model drifts over long horizons (0.2° after one step, about 10° after 25), and multi-step training would fix that. Asset parity with Isaac Sim and a bimanual workspace study are natural extensions.</p>
   </div>
 </div>
-<div class="wrap next"><a href="../index.html">← Home</a><a href="tiny-vla.html">TinyVLA →</a></div>
+<div class="next"><a href="../index.html">← Home</a><a href="tiny-vla.html">TinyVLA →</a></div>
 </main>
-<footer><div class="wrap"><span>© <span data-year></span> Prerna Khobragade · Mumbai</span><a href="mailto:prernakhobragade52@gmail.com">prernakhobragade52@gmail.com</a></div></footer>
+<footer class="page-foot">© <span data-year></span> Prerna Khobragade · <a href="mailto:prernakhobragade52@gmail.com">prernakhobragade52@gmail.com</a></footer>
 <script src="../assets/js/main.js" defer></script>
 </body>
 </html>

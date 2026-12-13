@@ -4,38 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portable air-quality monitor · Prerna Khobragade</title>
-<meta name="description" content="A portable air-quality monitor on a Raspberry Pi Pico W with a custom PCB, a live web dashboard and WHO-based alerts.">
+<meta name="description" content="Low-cost sensors, a custom PCB and a live dashboard: a device that tells you when the air is unsafe, using WHO guideline levels.">
+<meta property="og:title" content="Portable air-quality monitor">
+<meta property="og:description" content="Low-cost sensors, a custom PCB and a live dashboard: a device that tells you when the air is unsafe, using WHO guideline levels.">
+<meta name="theme-color" content="#0b0f14">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
-<nav class="nav" aria-label="Main"><div class="wrap">
-  <a class="brand" href="../index.html"><span class="mark">PK</span>Prerna Khobragade</a>
-  <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
-  <ul id="menu"><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#research">Research</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
-</div></nav>
-
-<main>
-<header class="article-head"><div class="wrap">
+<a class="skip" href="#main">Skip to content</a>
+<div class="spotlight" aria-hidden="true"></div>
+<header class="topbar"><div class="in">
+  <a class="brand" href="../index.html"><i>PK</i>Prerna Khobragade</a>
+  <nav aria-label="Main"><a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a><a href="../index.html#coursework">Coursework</a><a href="https://github.com/Prernaa-15" target="_blank" rel="noopener">GitHub</a></nav>
+</div></header>
+<main id="main">
+<header class="article-head">
+  <a class="back" href="../index.html#projects"><span>←</span> All projects</a>
   <div class="kicker">EE 344 Electronics Design Lab · team of 4 · Jan–Apr 2025</div>
   <h1>A portable air-quality monitor</h1>
   <p class="sub">Low-cost sensors, a custom PCB and a live dashboard: a device that tells you when the air is unsafe, using WHO guideline levels.</p>
-  <dl class="meta">
-    <div><dt>Board</dt><dd>Raspberry Pi Pico W</dd></div>
-    <div><dt>Sensors</dt><dd>PM2.5 particle sensor, DHT20, MQ135</dd></div>
-    <div><dt>Tools</dt><dd>KiCad, MicroPython, HTML/JS</dd></div>
-    <div><dt>Power</dt><dd>11 V battery, wireless</dd></div>
-  </dl>
-</div></header>
-
-<div class="wrap article">
-  <nav class="toc" aria-label="On this page">
-    <a href="#what">What it does</a><a href="#hardware">Hardware</a><a href="#data">Data path</a><a href="#lessons">Design notes</a>
-  </nav>
+  <dl class="meta"><div><dt>Board</dt><dd>Raspberry Pi Pico W</dd></div><div><dt>Sensors</dt><dd>PM2.5 particle sensor, DHT20, MQ135</dd></div><div><dt>Tools</dt><dd>KiCad, MicroPython, HTML/JS</dd></div><div><dt>Power</dt><dd>11 V battery, wireless</dd></div></dl>
+</header>
+<div class="article">
+  <nav class="toc" aria-label="On this page"><a href="#what">What it does</a><a href="#hardware">Hardware</a><a href="#data">Data path</a><a href="#lessons">Design notes</a></nav>
   <div class="prose">
-    <h2 id="what">What it does</h2>
+<h2 id="what">What it does</h2>
     <p>The monitor measures fine particulate matter (PM2.5), temperature, humidity and volatile organic compounds. It computes an air-quality index and streams it to a web dashboard and a companion app. Precautionary alerts are based on WHO guideline levels. It runs from an 11 V battery, so it can be carried and tracked wirelessly.</p>
 
     <h2 id="hardware">Hardware</h2>
@@ -58,9 +54,9 @@
     </ul>
   </div>
 </div>
-<div class="wrap next"><a href="../index.html#projects">← All projects</a><a href="selec.html">Selec Controls internship →</a></div>
+<div class="next"><a href="../index.html">← Home</a><a href="kyber-ntt.html">Post-quantum security engine →</a></div>
 </main>
-<footer><div class="wrap"><span>© <span data-year></span> Prerna Khobragade</span><a href="../index.html">Home</a></div></footer>
+<footer class="page-foot">© <span data-year></span> Prerna Khobragade · <a href="mailto:prernakhobragade52@gmail.com">prernakhobragade52@gmail.com</a></footer>
 <script src="../assets/js/main.js" defer></script>
 </body>
 </html>
