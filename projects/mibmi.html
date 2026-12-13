@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Onset detection for a miniature brain–machine interface · Prerna Khobragade</title>
-<meta name="description" content="Onset-detection module for a hardware-efficient neural decoder: 32 informative channels per class, dual-threshold onset validation, onset and peak timers, idle mode.">
+<meta name="description" content="Onset-detection module for a hardware-efficient handwriting BMI decoder: 32 informative channels per class, weighted mean class activity, threshold and sustain checks, onset and peak timers. 99.5% of 3,627 trials detected, 91.7% inside the expected window.">
 <meta property="og:title" content="Onset detection for a miniature brain–machine interface">
-<meta property="og:description" content="Onset-detection module for a hardware-efficient neural decoder: 32 informative channels per class, dual-threshold onset validation, onset and peak timers, idle mode.">
+<meta property="og:description" content="Onset-detection module for a hardware-efficient handwriting BMI decoder: 32 informative channels per class, weighted mean class activity, threshold and sustain checks, onset and peak timers. 99.5% of 3,627 trials detected, 91.7% inside the expected window.">
 <meta name="theme-color" content="#f7f6f2">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=5">
+<link rel="stylesheet" href="../assets/css/style.css?v=6">
 <script>document.documentElement.classList.replace("no-js", "js")</script>
 </head>
 <body>
@@ -25,29 +25,57 @@
   <a class="back" href="../index.html#projects"><span>←</span> All projects</a>
   <div class="kicker">Supervised Research Exposition · EE 451 · Prof. Laxmeesha Somappa · Jul–Nov 2025</div>
   <h1>Onset detection for a miniature <em>brain–machine interface</em></h1>
-  <p class="sub">A neural decoder doesn’t need to run all the time. It needs to wake up at the right moment. I designed the module that decides when.</p>
-  <dl class="meta"><div><dt>Role</dt><dd>Onset-detection module</dd></div><div><dt>Data</dt><dd>Intracortical recordings</dd></div><div><dt>Tools</dt><dd>Python, NumPy</dd></div><div><dt>Code</dt><dd>Private (lab project)</dd></div></dl>
+  <p class="sub">A neural decoder doesn’t need to run all the time. It needs to wake up at the right moment. I designed and tuned the module that decides when, across all 31 handwritten characters.</p>
+  <dl class="meta"><div><dt>Role</dt><dd>Onset-detection module (my part of a lab decoder)</dd></div><div><dt>Data</dt><dd>Intracortical handwriting recordings: 192 channels, 31 characters, 117 trials each</dd></div><div><dt>Tools</dt><dd>Python, NumPy, SciPy, Google Colab</dd></div><div><dt>Code</dt><dd>Private (lab project)</dd></div></dl>
 </header>
 <div class="article">
-  <nav class="toc" aria-label="On this page"><a href="#context">Context</a><a href="#built">What I built</a><a href="#evaluation">How I knew it was working</a><a href="#link">Beyond neural signals</a></nav>
+  <nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#data">The data</a><a href="#method">How the detector works</a><a href="#tuning">Tuning and results</a><a href="#limits">What I’d do next</a><a href="#link">Beyond neural signals</a></nav>
   <div class="prose">
-<h2 id="context">Context</h2>
-<p>A miniature brain–machine interface decodes intended movements, such as handwriting, from multichannel neural recordings. To fit on an implantable chip, the decoder must be hardware-efficient. The biggest saving is to keep it idle until the user actually starts to act.</p>
+<div class="bignum">
+  <div><b>99.5%</b><span>of 3,627 trials had an onset detected (σ = 3 smoothing)</span></div>
+  <div><b>91.7%</b><span>of all trials had the onset inside the expected window (bins 51–75)</span></div>
+  <div><b>31 / 31</b><span>character classes tuned, each with its own thresholds</span></div>
+</div>
 
-<h2 id="built">What I built</h2>
+<h2 id="problem">The problem</h2>
+<p>Brain–machine interfaces (BMIs) give people paralysed by stroke, spinal-cord injury or ALS a way to communicate by decoding intended movements, such as handwriting, from electrodes in the brain. Today’s systems are bulky and power-hungry. A <b>miniature BMI (MiBMI)</b> has to fit the whole chain (signal processing, feature extraction and decoding) on a low-power implantable chip.</p>
+<p>The lab’s decoder has three steps: <b>onset detection</b>, selection of distinctive neural features, and classification. I worked on the first one. Its job is to say exactly when the person starts to write, so the decoder can stay in a power-saving idle mode the rest of the time and see data aligned to the movement when it does wake up.</p>
+
+<h2 id="data">The data</h2>
+<p>I used intracortical recordings from a handwriting BMI study: ten recording sessions, 192 electrode channels, each trial cut into 201 time bins, with a go cue partway through. Each of the 31 classes (a–z and five punctuation marks: <code>&gt;</code> <code>,</code> <code>'</code> <code>~</code> <code>?</code>) has 117 trials once all sessions are combined, so 3,627 trials in total. Every trial is a matrix of <em>time × channels</em>.</p>
+
+<h2 id="method">How the detector works</h2>
+<ol>
+  <li><b>Smooth.</b> Each channel is smoothed over time with a Gaussian filter. I compared a light setting (σ = 3 bins) and a heavy one (σ = 16).</li>
+  <li><b>Remove the baseline.</b> Each channel’s mean over the 51 bins before the go cue is subtracted, so activity is measured as a change from rest.</li>
+  <li><b>Pick 32 informative channels per class.</b> For every channel I took its peak response in the post-go window (bins 60–75) on each trial, then scored it as <em>mean ÷ trial-to-trial variance</em>: large and consistent beats large but erratic. The top 32 channels are kept and their scores become normalised weights.</li>
+  <li><b>Mean class activity.</b> A weighted sum of those 32 channels gives one signal per trial, O<sub>c</sub>(t). Averaging across channels smooths out single-electrode noise and cuts the work per time step to 32 of 192 channels.</li>
+  <li><b>Find the onset.</b> Locate the highest peak of O<sub>c</sub>, then walk backwards to where the signal first rose above the magnitude threshold. The onset only counts if the signal then stays above threshold for at least 6 bins. A brief noise spike can’t pass this sustain check.</li>
+  <li><b>Start the timers.</b> From the onset, timers t<sub>OD</sub> and t<sub>PD</sub> track the time since onset and since the peak. The decoder uses them to align its input window; with no onset, it stays idle.</li>
+</ol>
+<p>The design also specifies a slope threshold (how fast the activity rises). In my tuning I held it fixed at 0.005 and found the magnitude threshold plus the 6-bin sustain check did most of the work, so the per-class tuning focused on magnitude.</p>
+
+<h2 id="tuning">Tuning and results</h2>
+<p>There is no hand-labelled “true onset” for each trial, so I used the task structure as a reference: a good detector should place most onsets shortly after the go cue, in bins <b>51–75</b>. For every class I swept the magnitude threshold (roughly 0.06–0.20) and kept the value that put the most detected onsets inside that window.</p>
+<table>
+  <tr><th>Smoothing</th><th>Trials with an onset</th><th>Onset inside bins 51–75</th><th>Hardest class</th></tr>
+  <tr><td>σ = 3</td><td>3,610 / 3,627 (99.5%)</td><td>3,326 (91.7%)</td><td><code>g</code>: 89 / 117</td></tr>
+  <tr><td>σ = 16</td><td>3,550 / 3,627 (97.9%)</td><td>3,335 (91.9%)</td><td><code>'</code>: 83 / 117</td></tr>
+</table>
+<figure><img src="../assets/img/mibmi/onset-window.png" alt="Bar chart: percentage of trials with the onset in the expected window, for each of 31 characters, at two smoothing levels" loading="lazy"><figcaption>Per-class share of trials whose onset fell in the expected window. Heavy smoothing helps classes with noisy activity (g, q, ?) and hurts short strokes such as a, b and the apostrophe, where it blurs the rise.</figcaption></figure>
+<p>The two settings land at almost the same overall rate but fail on different characters. Light smoothing detects more trials; heavy smoothing is steadier on characters with a slow, noisy build-up. That trade-off (detection rate against timing precision, per class) is what a hardware threshold has to be chosen against.</p>
+
+<h2 id="limits">What I’d do next</h2>
 <ul>
-  <li><b>Channel selection per class.</b> The module monitors 32 informative channels for each class instead of every electrode, which cuts the work per time step.</li>
-  <li><b>Mean class activity as the signal.</b> Activity is averaged over a class’s informative channels, which smooths single-channel noise.</li>
-  <li><b>Dual-threshold onset validation.</b> An onset counts only when both the signal’s magnitude and its slope cross their thresholds. A noise spike can be large but brief, and a slow drift can be steep but small. Requiring both rejects each case.</li>
-  <li><b>Temporal alignment with onset and peak timers.</b> Timers mark the onset and the peak, so the decoder sees windows aligned to the movement. Between events the decoder can drop into a power-saving idle mode.</li>
+  <li><b>Hold out trials when tuning.</b> Thresholds were chosen and scored on the same trials. Choosing them on some sessions and testing on others would give an honest estimate.</li>
+  <li><b>Test the slope threshold properly</b> as a second gate, and measure false triggers on rest periods, the other side of the trade-off.</li>
+  <li><b>Measure the end goal:</b> how much decoder accuracy and idle time the onset alignment buys, not only where the onset lands.</li>
+  <li><b>Fixed-point arithmetic</b> for the weighted sum and thresholds, the form it would take on the chip.</li>
 </ul>
 
-<h2 id="evaluation">How I knew it was working</h2>
-<p>Detected onsets were compared against the trial structure of the recordings. False triggers on rest periods and missed or late onsets were the two failure modes to trade off when setting the thresholds.</p>
-
 <h2 id="link">Beyond neural signals</h2>
-<p>The same problem appears wherever sensors stream data: noisy multichannel time series, sources at different rates, and the need to say exactly when something starts. Timestamps and alignment decide whether everything downstream works.</p>
-<div class="callout"><b>Code</b>Lab project, so the code isn’t public. I’m happy to walk through the method and plots in an interview.</div>
+<p>The same problem appears wherever sensors stream data: noisy multichannel time series, and the need to say exactly when something starts. Timestamps and alignment decide whether everything downstream works.</p>
+<div class="callout"><b>Code</b>Lab project, so the code isn’t public. I’m happy to walk through the method, notebooks and per-class results in an interview.</div>
   </div>
 </div>
 <div class="next"><a href="../index.html">← Home</a><a href="kyber-ntt.html">Post-quantum security engine →</a></div>

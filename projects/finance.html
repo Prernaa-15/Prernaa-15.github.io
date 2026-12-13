@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finance and quant work · Prerna Khobragade</title>
+<meta name="description" content="NCFM Financial Modelling (82%), a Quant 101 trend-following backtest on Nifty 50 with drawdown and VaR, a pre-open Nifty-50 move predictor, and mentoring in financial modelling and portfolio management.">
+<meta property="og:title" content="Finance and quant work">
+<meta property="og:description" content="NCFM Financial Modelling (82%), a Quant 101 trend-following backtest on Nifty 50 with drawdown and VaR, a pre-open Nifty-50 move predictor, and mentoring in financial modelling and portfolio management.">
+<meta name="theme-color" content="#f7f6f2">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=6">
+<script>document.documentElement.classList.replace("no-js", "js")</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="in">
+  <a class="brand" href="../index.html"><i aria-hidden="true">PK</i><span>Prerna Khobragade</span></a>
+  <nav aria-label="Main"><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#coursework">Coursework</a><a href="https://github.com/Prernaa-15" target="_blank" rel="noopener">GitHub</a></nav>
+</div></header>
+<main id="main">
+<header class="article-head">
+  <a class="back" href="../index.html#projects"><span>←</span> All projects</a>
+  <div class="kicker">NCFM · Quant 101 · Nifty-50 model · Summer of Science · 2024–2026</div>
+  <h1>Finance and <em>quant</em> work</h1>
+  <p class="sub">From valuation models to a backtested trading rule to a machine-learning model scored on held-out days: the finance side of my work in one place.</p>
+  <dl class="meta"><div><dt>Certification</dt><dd>NCFM Financial Modelling, NSE · 82%</dd></div><div><dt>Course</dt><dd>Quant 101, Finance Club IIT Bombay with SkillX</dd></div><div><dt>Also</dt><dd>J.P. Morgan Advanced Excel (2024)</dd></div><div><dt>Tools</dt><dd>Excel, Python, scikit-learn, Power BI</dd></div></dl>
+</header>
+<div class="article">
+  <nav class="toc" aria-label="On this page"><a href="#quant101">Quant 101: a trend-following backtest</a><a href="#nifty">Nifty-50 move predictor</a><a href="#modelling">Valuation and portfolio theory</a><a href="#data">Data work around finance</a></nav>
+  <div class="prose">
+<div class="bignum">
+  <div><b>82%</b><span>NCFM Financial Modelling certification by the National Stock Exchange</span></div>
+  <div><b>11.4% vs 10.1%</b><span>trend strategy vs buy-and-hold on Nifty 50 in 2025, with a smaller drawdown</span></div>
+  <div><b>0.68</b><span>held-out precision of the Nifty-50 move predictor (pass bar 0.60)</span></div>
+</div>
+
+<h2 id="quant101">Quant 101: a trend-following backtest</h2>
+<p>For the Quant 101 winter school (Finance Club, IIT Bombay with SkillX) I designed a rule-based strategy on the Nifty 50 index using daily closing prices for 2025 (249 trading days).</p>
+<ul>
+  <li><b>Signal.</b> Invest when the 20-day moving average is above the 50-day one (an uptrend); otherwise hold cash.</li>
+  <li><b>No look-ahead.</b> Today’s return is earned only if <em>yesterday’s</em> signal was “invest”, as it would be in real trading.</li>
+  <li><b>Benchmark.</b> Buy-and-hold, always invested.</li>
+  <li><b>Risk.</b> Maximum drawdown, and one-day 99% Value at Risk computed two ways: historical simulation and the parametric (normal) method.</li>
+</ul>
+<table>
+  <tr><th>2025, Nifty 50</th><th>Trend strategy</th><th>Buy-and-hold</th></tr>
+  <tr><td>Total return</td><td>11.4%</td><td>10.1%</td></tr>
+  <tr><td>Maximum drawdown</td><td>−6.3%</td><td>−8.7%</td></tr>
+  <tr><td>Annualised volatility</td><td>9.4%</td><td>11.8%</td></tr>
+  <tr><td>Days invested</td><td>152 of 249</td><td>all</td></tr>
+</table>
+<p>The index’s one-day 99% VaR was 1.6% by historical simulation and 1.7% by the parametric method. The strategy stayed in cash through the weakest stretch, which is where its smaller drawdown comes from; it changed position only three times, so trading costs would barely dent it. One year and one rule is a small sample, though: in a sideways, choppy market the same rule would whip in and out and lag buy-and-hold.</p>
+
+<h2 id="nifty">Nifty-50 move predictor</h2>
+<p>A machine-learning extension of a quant take-home: before 09:15, predict which Nifty-50 stocks will trade more than 2% away from yesterday’s close, using option-implied volatility, realised ranges and market-wide regime features. A strongly regularised logistic regression beat random forests, gradient boosting and an ensemble on 41 held-out days (precision 0.681, recall 0.203), with a decision threshold chosen to survive a calmer test period. <a href="https://github.com/Prernaa-15/nifty-move-predictor" target="_blank" rel="noopener">Code and full study ↗</a></p>
+
+<h2 id="modelling">Valuation and portfolio theory</h2>
+<ul>
+  <li><b>NCFM Financial Modelling (NSE), 82%:</b> three-statement models, forecasting and valuation.</li>
+  <li><b>Summer of Science mentor (Maths &amp; Physics Club, 2026):</b> took 8–10 students through three-statement models, DCF, FCFF and FCFE, WACC, NPV and IRR, and Monte Carlo simulation, and guided one through portfolio optimisation and asset pricing: CAPM, beta, alpha, the Security Market Line, VaR, and the Sharpe and Treynor ratios.</li>
+  <li><b>J.P. Morgan Advanced Excel (2024):</b> modelling, lookups, pivot tables and data handling.</li>
+</ul>
+
+<h2 id="data">Data work around finance</h2>
+<ul>
+  <li><b>Venture-capital research (Smart HR Consultants, 2023–24):</b> scraped and categorised VC firms by sector and stage, and cleaned the data in Python, SQL and Excel for workforce-planning reports.</li>
+  <li><b>Urban food-delivery analytics (Big Data Handling, Learner’s Space, 2026):</b> loaded three CSV feeds into PostgreSQL as a star schema and built a Power BI dashboard with DAX measures for revenue, order volume, delivery time and ratings.</li>
+</ul>
+  </div>
+</div>
+<div class="next"><a href="../index.html">← Home</a><a href="../index.html#projects">All projects →</a></div>
+</main>
+<footer class="page-foot">© <span data-year></span> Prerna Khobragade · <a href="mailto:prernakhobragade52@gmail.com">prernakhobragade52@gmail.com</a></footer>
+<script src="../assets/js/main.js?v=2" defer></script>
+<script src="../assets/js/volt.js" defer></script>
+<script src="../assets/js/miko-popup.js" defer></script>
+</body>
+</html>

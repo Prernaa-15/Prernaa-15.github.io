@@ -12,7 +12,7 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/home.css?v=3">
+<link rel="stylesheet" href="assets/css/home.css?v=4">
 <script>document.documentElement.classList.replace("no-js", "js")</script>
 </head>
 <body>
@@ -50,8 +50,11 @@
     </div>
     <dl class="spec" aria-label="Highlights">
       <div><dt>SAIL PM’s Trophy</dt><dd>scholarship for academic performance</dd></div>
-      <div><dt>NCFM · 82%</dt><dd>NSE financial modelling certification</dd></div>
-      <div><dt>16 students</dt><dd>taught weekly as Makerspace TA</dd></div>
+      <div><dt>Makerspace TA</dt><dd>16 first-years taught weekly; mentoring a robotic-arm capstone team</dd></div>
+      <div><dt><a href="projects/finance.html">Finance &amp; quant</a></dt><dd>NCFM 82% · Quant 101 backtest · Nifty-50 ML model</dd></div>
+      <div><dt><a href="projects/sutra.html">Product · Sutra</a></dt><dd>a fintech taken from user discovery to PRD to a live MVP</dd></div>
+      <div><dt><a href="#projects">Data science &amp; ML</a></dt><dd>neural-signal onset detection, market and wait-time models, robot-learning studies</dd></div>
+      <div><dt><a href="#experience">Leadership</a></dt><dd>coordinator and organiser roles across IIT Bombay clubs and committees</dd></div>
     </dl>
   </section>
 
@@ -60,14 +63,14 @@
     <div class="body prose">
       <p>I’m a final-year dual-degree student in <b>Electrical Engineering at IIT Bombay</b>, specialising in integrated circuits and systems. My dual degree project is a <a href="projects/kyber-ntt.html">post-quantum security engine for implantable chips</a>, where every gate of area and microwatt of power counts. Before that I designed the <a href="projects/mibmi.html">onset-detection module</a> for a hardware-efficient brain–machine interface decoder.</p>
       <p>Around the chip work I’ve built embedded and data systems: a custom-PCB air-quality monitor, a real-time inverter monitoring platform at <b>Selec Controls</b>, and statistical models for markets and clinic operations. I care about results that hold up to measurement: characterised cells, validated data and held-out tests.</p>
-      <p>I teach in the <b>MS 101 Makerspace</b> and mentor students in financial modelling and portfolio theory.</p>
+      <p>I teach in the <b>MS 101 Makerspace</b>, mentor students in financial modelling and portfolio theory, and on the product side took a fintech idea, <a href="projects/sutra.html">Sutra</a>, from user research to a live MVP.</p>
     </div>
   </section>
 
   <section class="sec" id="projects" aria-labelledby="h-projects">
     <h2 id="h-projects">Selected projects</h2>
     <div class="body">
-      <div class="filters" role="group" aria-label="Filter projects by domain"><button type="button" data-filter="all" aria-pressed="true">All<small>13</small></button><button type="button" data-filter="robotics" aria-pressed="false">Robotics<small>2</small></button><button type="button" data-filter="aiml" aria-pressed="false">AI / ML &amp; Data<small>4</small></button><button type="button" data-filter="vlsi" aria-pressed="false">VLSI &amp; Chips<small>4</small></button><button type="button" data-filter="hardware" aria-pressed="false">Embedded &amp; Hardware<small>7</small></button><button type="button" data-filter="software" aria-pressed="false">Software<small>2</small></button><button type="button" data-filter="finance" aria-pressed="false">Finance<small>2</small></button><button type="button" data-filter="product" aria-pressed="false">Product<small>2</small></button></div>
+      <div class="filters" role="group" aria-label="Filter projects by domain"><button type="button" data-filter="all" aria-pressed="true">All<small>18</small></button><button type="button" data-filter="robotics" aria-pressed="false">Robotics<small>4</small></button><button type="button" data-filter="aiml" aria-pressed="false">AI / ML &amp; Data<small>7</small></button><button type="button" data-filter="vlsi" aria-pressed="false">VLSI &amp; Chips<small>4</small></button><button type="button" data-filter="hardware" aria-pressed="false">Embedded &amp; Hardware<small>7</small></button><button type="button" data-filter="software" aria-pressed="false">Software<small>2</small></button><button type="button" data-filter="finance" aria-pressed="false">Finance<small>4</small></button><button type="button" data-filter="product" aria-pressed="false">Product<small>3</small></button></div>
       <p class="filter-status" id="filter-status" aria-live="polite"></p>
       <ul class="projects" id="project-list">
 <li class="project lead" data-domains="vlsi hardware">
@@ -75,7 +78,7 @@
   <div class="p-body">
     <p class="meta">IIT Bombay · Dual Degree Project · 2025–26</p>
     <h3><a href="projects/kyber-ntt.html">Post-quantum security engine for implantable chips<span class="arrow" aria-hidden="true">→</span></a><span class="badge">Private code</span></h3>
-    <p class="desc">Kyber (ML-KEM) hardware sized for an implant: a 256-point NTT built by reusing one 8-point core across 32 transforms, with butterfly pipelining and area, power and latency profiling.</p>
+    <p class="desc">Kyber (ML-KEM) hardware sized for an implant. A study of what post-quantum costs over AES + ECC (about 2× the area, several times the memory), then a 256-point NTT built by reusing one 8-point core across 32 transforms, with butterfly pipelining and area, power and latency profiling.</p>
     
     <ul class="tags" aria-label="Built with"><li>CRYSTALS-Kyber</li><li>RTL</li><li>NTT</li><li>Karatsuba</li></ul>
   </div>
@@ -85,9 +88,9 @@
   <div class="p-body">
     <p class="meta">IIT Bombay · EE 451 research · 2025</p>
     <h3><a href="projects/mibmi.html">Onset detection for a miniature brain–machine interface<span class="arrow" aria-hidden="true">→</span></a><span class="badge">Private code</span></h3>
-    <p class="desc">The module that wakes a hardware neural decoder at the right moment: 32 informative channels per class, dual-threshold onset checks on magnitude and slope, onset and peak timers for an idle mode.</p>
+    <p class="desc">The module that wakes a hardware handwriting decoder at the right moment: 32 informative channels per class, a weighted activity signal, threshold-and-sustain onset checks and onset/peak timers. Onsets found in 99.5% of 3,627 trials across 31 characters, 91.7% inside the expected window.</p>
     
-    <ul class="tags" aria-label="Built with"><li>Python</li><li>NumPy</li><li>Neural signals</li></ul>
+    <ul class="tags" aria-label="Built with"><li>Python</li><li>NumPy</li><li>SciPy</li><li>Neural signals</li></ul>
   </div>
 </li>
 <li class="project" data-domains="software product">
@@ -95,9 +98,19 @@
   <div class="p-body">
     <p class="meta">Selec Controls · internship · 2025</p>
     <h3><a href="projects/selec.html">Real-time inverter monitoring platform<span class="arrow" aria-hidden="true">→</span></a><span class="badge">Private code</span></h3>
-    <p class="desc">Live energy readings from inverters across customer sites on one dashboard, with automated 15-minute refresh, CSV export and defect flagging, replacing manual logging.</p>
+    <p class="desc">A web app for solar inverters across customer sites: live power curves and energy totals, plant and device drill-down, map-based onboarding, alerts with remedies, and CSV reports, refreshed automatically every 15 minutes instead of logged by hand.</p>
     
-    <ul class="tags" aria-label="Built with"><li>React</li><li>Node.js</li><li>MongoDB</li><li>Tailwind</li></ul>
+    <ul class="tags" aria-label="Built with"><li>React</li><li>Tailwind</li><li>Recharts</li><li>MongoDB</li></ul>
+  </div>
+</li>
+<li class="project" data-domains="product finance">
+  <div class="thumb"><img src="assets/img/sutra/thumb.jpg" alt="" loading="lazy" width="320" height="200"></div>
+  <div class="p-body">
+    <p class="meta">Product Management 101 · Learner&#x27;s Space · 2026</p>
+    <h3><a href="projects/sutra.html">Sutra: cross-border payments product<span class="arrow" aria-hidden="true">→</span></a></h3>
+    <p class="desc">A fintech for India&#x27;s service exporters, taken from discovery to a live MVP: three JTBD personas, a competitor-gap map, a MoSCoW-prioritised PRD and roadmap, a 1% + $12/month go-to-market model and a 13-screen React app that auto-generates compliance paperwork.</p>
+    
+    <ul class="tags" aria-label="Built with"><li>JTBD personas</li><li>MoSCoW PRD</li><li>Google Stitch</li><li>React MVP</li></ul>
   </div>
 </li>
 <li class="project" data-domains="hardware">
@@ -179,12 +192,17 @@
         <table class="archive">
           <thead><tr><th scope="col">Year</th><th scope="col">Project</th><th scope="col" class="at">Made at</th><th scope="col" class="w">Built with</th><th scope="col">Link</th></tr></thead>
           <tbody>
+<tr data-domains="product finance"><td class="y">2026</td><td class="t">Sutra: cross-border payments product<span class="at-sub">Product Management 101 · Learner&#x27;s Space</span></td><td class="at">Product Management 101 · Learner&#x27;s Space</td><td class="w">JTBD personas, MoSCoW PRD, Google Stitch</td><td class="l"><a href="projects/sutra.html">Write-up <span aria-hidden="true">→</span></a></td></tr>
 <tr data-domains="finance aiml"><td class="y">2026</td><td class="t">Nifty-50 move predictor<span class="at-sub">Quant take-home, extended</span></td><td class="at">Quant take-home, extended</td><td class="w">Python, scikit-learn, NumPy</td><td class="l"><a href="https://github.com/Prernaa-15/nifty-move-predictor" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></td></tr>
 <tr data-domains="software aiml product"><td class="y">2026</td><td class="t">QueuePulse<span class="at-sub">Assignment, extended</span></td><td class="at">Assignment, extended</td><td class="w">Node.js, Hono, WebSocket</td><td class="l"><a href="https://github.com/Prernaa-15/queuepulse" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></td></tr>
+<tr data-domains="robotics aiml"><td class="y">2026</td><td class="t">TinyVLA: vision-language-action study<span class="at-sub">Robot learning, built for the Miko roles</span></td><td class="at">Robot learning, built for the Miko roles</td><td class="w">PyTorch, MuJoCo, LoRA</td><td class="l"><a href="https://github.com/Prernaa-15/tiny-vla" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></td></tr>
+<tr data-domains="robotics aiml"><td class="y">2026</td><td class="t">MiniArm-Lab: sim-to-real for a robot arm<span class="at-sub">Robotics systems, built for the Miko roles</span></td><td class="at">Robotics systems, built for the Miko roles</td><td class="w">MuJoCo, SciPy, PyTorch</td><td class="l"><a href="https://github.com/Prernaa-15/miniarm-lab" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></td></tr>
+<tr data-domains="aiml"><td class="y">2026</td><td class="t">Urban food-delivery analytics dashboard<span class="at-sub">Big Data Handling · Learner&#x27;s Space</span></td><td class="at">Big Data Handling · Learner&#x27;s Space</td><td class="w">PostgreSQL, Power BI, DAX</td><td class="l"><span class="na" aria-label="No public link">—</span></td></tr>
 <tr data-domains="vlsi hardware"><td class="y">2025–26</td><td class="t">Post-quantum security engine for implantable chips<span class="at-sub">IIT Bombay · Dual Degree Project</span></td><td class="at">IIT Bombay · Dual Degree Project</td><td class="w">CRYSTALS-Kyber, RTL, NTT</td><td class="l"><a href="projects/kyber-ntt.html">Write-up <span aria-hidden="true">→</span></a></td></tr>
-<tr data-domains="aiml hardware"><td class="y">2025</td><td class="t">Onset detection for a miniature brain–machine interface<span class="at-sub">IIT Bombay · EE 451 research</span></td><td class="at">IIT Bombay · EE 451 research</td><td class="w">Python, NumPy, Neural signals</td><td class="l"><a href="projects/mibmi.html">Write-up <span aria-hidden="true">→</span></a></td></tr>
-<tr data-domains="software product"><td class="y">2025</td><td class="t">Real-time inverter monitoring platform<span class="at-sub">Selec Controls · internship</span></td><td class="at">Selec Controls · internship</td><td class="w">React, Node.js, MongoDB</td><td class="l"><a href="projects/selec.html">Write-up <span aria-hidden="true">→</span></a></td></tr>
+<tr data-domains="aiml hardware"><td class="y">2025</td><td class="t">Onset detection for a miniature brain–machine interface<span class="at-sub">IIT Bombay · EE 451 research</span></td><td class="at">IIT Bombay · EE 451 research</td><td class="w">Python, NumPy, SciPy</td><td class="l"><a href="projects/mibmi.html">Write-up <span aria-hidden="true">→</span></a></td></tr>
+<tr data-domains="software product"><td class="y">2025</td><td class="t">Real-time inverter monitoring platform<span class="at-sub">Selec Controls · internship</span></td><td class="at">Selec Controls · internship</td><td class="w">React, Tailwind, Recharts</td><td class="l"><a href="projects/selec.html">Write-up <span aria-hidden="true">→</span></a></td></tr>
 <tr data-domains="hardware"><td class="y">2025</td><td class="t">Portable air-quality monitor<span class="at-sub">IIT Bombay · EE 344, team of 4</span></td><td class="at">IIT Bombay · EE 344, team of 4</td><td class="w">Raspberry Pi Pico W, KiCad, MicroPython</td><td class="l"><a href="projects/aqi-monitor.html">Write-up <span aria-hidden="true">→</span></a></td></tr>
+<tr data-domains="finance"><td class="y">2025</td><td class="t">Nifty 50 trend-following backtest<span class="at-sub">Quant 101 · Finance Club</span></td><td class="at">Quant 101 · Finance Club</td><td class="w">Excel, Moving averages, VaR</td><td class="l"><a href="projects/finance.html">Write-up <span aria-hidden="true">→</span></a></td></tr>
 <tr data-domains="vlsi"><td class="y">2024</td><td class="t">Standard cell library design and characterisation<span class="at-sub">IIT Bombay · EE 671, team of 3</span></td><td class="at">IIT Bombay · EE 671, team of 3</td><td class="w">NGSpice, Magic, Liberty</td><td class="l"><span class="na" aria-label="No public link">—</span></td></tr>
 <tr data-domains="vlsi hardware"><td class="y">2024</td><td class="t">IITB-CPU: 16-bit multi-cycle processor<span class="at-sub">IIT Bombay · EE 224, team of 4</span></td><td class="at">IIT Bombay · EE 224, team of 4</td><td class="w">VHDL, ModelSim, FPGA</td><td class="l"><span class="na" aria-label="No public link">—</span></td></tr>
 <tr data-domains="hardware"><td class="y">2024</td><td class="t">Active noise cancellation in headphones<span class="at-sub">IIT Bombay · EE 324</span></td><td class="at">IIT Bombay · EE 324</td><td class="w">LF353 op-amps, Loop shaping, MATLAB</td><td class="l"><span class="na" aria-label="No public link">—</span></td></tr>
@@ -224,6 +242,7 @@
     <h2 id="h-contact">Contact</h2>
     <div class="body">
       <p class="foot-mail"><a href="mailto:prernakhobragade52@gmail.com">prernakhobragade52@gmail.com</a></p>
+      <p class="foot-phone"><a href="tel:+918839657199">+91 88396 57199</a></p>
       <ul class="foot-links">
         <li><a href="https://github.com/Prernaa-15" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
         <li><a href="https://www.linkedin.com/in/prernakhobragade/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>

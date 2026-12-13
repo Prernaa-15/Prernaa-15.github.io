@@ -1,0 +1,72 @@
+<!--meta
+{"title": "Sutra: a cross-border payments product, discovery to MVP", "kicker": "Product Management 101 · Learner’s Space, Career Cell, IIT Bombay · Jun–Jul 2026",
+ "h1": "Sutra: one dashboard for <em>cross-border money</em>",
+ "sub": "Four weeks, one fintech product, taken from problem discovery to a working prototype: personas, a mini PRD, prioritisation, a roadmap, a go-to-market plan and a live MVP.",
+ "description": "Product case study: Sutra, a cross-border money dashboard for India’s service exporters. JTBD personas, competitor gaps, MoSCoW-prioritised PRD, roadmap, dual go-to-market model and a 13-screen React MVP.",
+ "meta": [["Role", "Solo product manager: research, PRD, design, MVP"], ["Method", "JTBD, MoSCoW, user stories, roadmap, GTM"], ["Tools", "Google Stitch, Bolt.new (React), Reddit and LinkedIn research, Google Forms"], ["Scope", "Course capstone, individual"]],
+ "next": ["finance.html", "Finance and quant work"]}
+-->
+<div class="bignum">
+  <div><b>3 personas</b><span>service exporter, indie AI developer, and the family member who inherits the account</span></div>
+  <div><b>15 → 13</b><span>prototype screens designed in Stitch, then a 13-screen React MVP</span></div>
+  <div><b>$17M</b><span>projected payment volume (GMV) by month 12 in the go-to-market model</span></div>
+</div>
+
+<h2 id="problem">The problem</h2>
+<p>India has millions of freelancers and small studios paid in dollars, pounds and euros. Their money moves through a patchwork: a bank account, PayPal, Wise, Razorpay, a spreadsheet and a chartered accountant on WhatsApp. That stack quietly costs them an estimated <b>4–7% per payment</b> in FX mark-ups and fees, settles in two to three days, and hands back the compliance work (FIRA certificates, FEMA repatriation, GST on export invoices) to be done by hand. Nobody sees in one place what was invoiced, what landed and whether it is compliant. And if the owner is suddenly unavailable, money spread across platforms and crypto wallets can be stranded for good.</p>
+
+<h2 id="users">Who it is for</h2>
+<ul>
+  <li><b>Primary: the dollar-earning service exporter.</b> “Aarav”, 31, runs a six-person design studio in Pune and receives about $15–20k a month from clients in the US, UK and UAE. <em>Job to be done:</em> “When an overseas client pays me, I want to receive the full amount quickly and have the compliance handled for me, so I can run my business without losing money or living in fear of a tax notice.”</li>
+  <li><b>Secondary: the indie AI developer</b>, whose software must pay and be paid per API call, around the clock: a flow card networks can’t handle.</li>
+  <li><b>Continuity: the co-founder or family member</b> who inherits the situation if the account holder dies or is incapacitated.</li>
+</ul>
+
+<h2 id="gaps">Why existing tools fall short</h2>
+<table>
+  <tr><th>Option</th><th>Good at</th><th>Where it fails this user</th></tr>
+  <tr><td>Banks</td><td>trusted, compliant</td><td>3–5% FX mark-up, 2–3 day settlement, slow paid FIRA</td></tr>
+  <tr><td>PayPal / Payoneer</td><td>easy for foreign clients</td><td>high stacked fees, holds, weak FEMA/GST paperwork</td></tr>
+  <tr><td>Wise, Skydo and similar</td><td>mid-market FX, instant FIRA</td><td>each solves one slice; no continuity, no agent payments</td></tr>
+  <tr><td>Stablecoin wallets</td><td>instant, cheap, 24/7</td><td>no compliance mapping; funds lost with the seed phrase</td></tr>
+  <tr><td>Spreadsheet + CA</td><td>flexible, human judgement</td><td>manual, always behind, depends on one person</td></tr>
+</table>
+<p>Every option solves one slice. None puts receiving, FX, compliance, machine payments and continuity behind one dashboard. That integration is the product.</p>
+
+<h2 id="why-now">Why now</h2>
+<p>Three things changed at once: regulation legitimised the rails (the US GENIUS Act for stablecoins, RBI’s licensing of cross-border payment aggregators, India’s 2026 export-reporting rules); the rails became fast and cheap (B2B stablecoin payments grew several-fold in 2025); and AI agents created a new kind of payment that existing tools can’t receive.</p>
+
+<h2 id="prd">The mini PRD: what the MVP must do</h2>
+<p>I prioritised features by user value against build effort and expressed the result as MoSCoW:</p>
+<table>
+  <tr><th>Feature</th><th>Value</th><th>Effort</th><th>Call</th></tr>
+  <tr><td>Business KYC and onboarding (PAN + GST via DigiLocker)</td><td>high: legal gate</td><td>medium</td><td>Must</td></tr>
+  <tr><td>USD / GBP / EUR receiving accounts</td><td>high: reason to sign up</td><td>medium</td><td>Must</td></tr>
+  <tr><td>One dashboard: landed, owed, net after FX, compliance</td><td>high: kills the spreadsheet</td><td>medium</td><td>Must</td></tr>
+  <tr><td>Automatic FIRA + zero-rated GST tagging</td><td>high: sharpest pain</td><td>medium</td><td>Must</td></tr>
+  <tr><td>Transparent FX and INR payout</td><td>high: the payout moment</td><td>low</td><td>Must</td></tr>
+  <tr><td>Continuity / nominee layer</td><td>unique, builds trust</td><td>low</td><td>Should</td></tr>
+  <tr><td>FEMA repatriation tracker</td><td>avoids notices</td><td>low</td><td>Should</td></tr>
+  <tr><td>Fast stablecoin payout rail</td><td>speed and cost</td><td>medium</td><td>Could</td></tr>
+  <tr><td>Agent-payments wallet, tokenised invoice financing</td><td>small now, large later</td><td>high</td><td>Later</td></tr>
+</table>
+<p><b>Riskiest assumption:</b> that this user feels the FX and compliance pain strongly enough to move onto a new tool instead of tolerating the familiar patchwork. The MVP is scoped to test exactly that. A sample acceptance criterion: <em>when an inward payment settles, a FIRA is generated within 24 hours, stored against the transaction and downloadable as a PDF, with no request from the user.</em></p>
+<p><b>Roadmap.</b> Now (0–3 months): KYC, receiving accounts, dashboard, auto-FIRA and GST, INR payout, US → India only. Next (3–6 months): continuity layer, FEMA tracker, stablecoin payout, UK, UAE and EU corridors, an accountant view. Later (6–12 months): agent wallet, invoice financing, licensing, public API. <b>Success metrics:</b> share of inward payments documented with no manual FIRA chase, share of transfers completed without contacting support, and average cost saved against the user’s old method.</p>
+
+<h2 id="design">Prototype</h2>
+<p>I designed 15 mobile-first screens in Google Stitch across six flows: onboarding and trust, home, receive and comply, agent payments, continuity and confirmation. Trust is designed in: KYC is the first step, every payout shows the exact rate and fee before you confirm, and compliance status is always visible as a badge.</p>
+<div class="shots">
+  <figure><img src="../assets/img/sutra/dashboard.jpg" alt="Sutra home: balances in USD, GBP and EUR, a savings tracker and compliance status" loading="lazy" width="360" height="640"><figcaption>Home: balances, savings vs a bank, compliance status</figcaption></figure>
+  <figure><img src="../assets/img/sutra/compliance.jpg" alt="Sutra compliance centre: FEMA repatriation progress, FIRA documents and GST export status" loading="lazy" width="360" height="640"><figcaption>Compliance centre: FEMA, FIRA and GST</figcaption></figure>
+  <figure><img src="../assets/img/sutra/agent-wallet.jpg" alt="Sutra agent wallet: a spending-capped key and per-call limits for an AI agent" loading="lazy" width="360" height="640"><figcaption>Agent wallet with spending rules</figcaption></figure>
+  <figure><img src="../assets/img/sutra/continuity.jpg" alt="Sutra continuity screen: nominee details, succession rules and a map of accounts" loading="lazy" width="360" height="640"><figcaption>Continuity: nominee and account map</figcaption></figure>
+</div>
+
+<h2 id="gtm">Go-to-market and MVP</h2>
+<ul>
+  <li><b>Dual revenue model:</b> a 1% take rate on payments received plus a $12-a-month subscription for the compliance and continuity features, projecting about $17M of gross payment volume (GMV) by month 12.</li>
+  <li><b>Live MVP:</b> a 13-screen React app built on Bolt.new covering the full receive → comply → convert → protect flow, including automatic FIRA generation.</li>
+</ul>
+
+<h2 id="learned">What I learned</h2>
+<p>The hardest part was not the screens but the scoping: deciding what <em>not</em> to build first. Writing the riskiest assumption down early made every later choice easier, because each feature either helped test it or waited. I also learned to treat trust as a feature in fintech, and to define success metrics before building anything.</p>

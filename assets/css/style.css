@@ -136,6 +136,13 @@ main { display: block; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+/* phone screenshots in a row (Sutra) */
+.prose .shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 28px 0; }
+.prose .shots figure { margin: 0; }
+.prose .shots img { width: 100%; height: auto; border-radius: 10px; }
+.prose .shots figcaption { font-size: 13.5px; }
+@media (max-width: 720px) { .prose .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 @media print {
   .topbar, .toc, .next, .skip { display: none; }
   body { background: #fff; }

@@ -22,18 +22,27 @@ PROJECTS = [
     dict(title="Post-quantum security engine for implantable chips", year="2025–26", at="IIT Bombay · Dual Degree Project",
          featured=True, domains=["vlsi", "hardware"], built=["CRYSTALS-Kyber", "RTL", "NTT", "Karatsuba"],
          writeup="projects/kyber-ntt.html", private=True, icon="ntt",
-         desc="Kyber (ML-KEM) hardware sized for an implant: a 256-point NTT built by reusing one 8-point core "
-              "across 32 transforms, with butterfly pipelining and area, power and latency profiling."),
+         desc="Kyber (ML-KEM) hardware sized for an implant. A study of what post-quantum costs over AES + ECC "
+              "(about 2× the area, several times the memory), then a 256-point NTT built by reusing one 8-point "
+              "core across 32 transforms, with butterfly pipelining and area, power and latency profiling."),
     dict(title="Onset detection for a miniature brain–machine interface", year="2025", at="IIT Bombay · EE 451 research",
-         featured=True, domains=["aiml", "hardware"], built=["Python", "NumPy", "Neural signals"],
+         featured=True, domains=["aiml", "hardware"], built=["Python", "NumPy", "SciPy", "Neural signals"],
          writeup="projects/mibmi.html", private=True, icon="spike",
-         desc="The module that wakes a hardware neural decoder at the right moment: 32 informative channels per "
-              "class, dual-threshold onset checks on magnitude and slope, onset and peak timers for an idle mode."),
+         desc="The module that wakes a hardware handwriting decoder at the right moment: 32 informative channels "
+              "per class, a weighted activity signal, threshold-and-sustain onset checks and onset/peak timers. "
+              "Onsets found in 99.5% of 3,627 trials across 31 characters, 91.7% inside the expected window."),
     dict(title="Real-time inverter monitoring platform", year="2025", at="Selec Controls · internship",
-         featured=True, domains=["software", "product"], built=["React", "Node.js", "MongoDB", "Tailwind"],
+         featured=True, domains=["software", "product"], built=["React", "Tailwind", "Recharts", "MongoDB"],
          writeup="projects/selec.html", private=True, icon="dash",
-         desc="Live energy readings from inverters across customer sites on one dashboard, with automated "
-              "15-minute refresh, CSV export and defect flagging, replacing manual logging."),
+         desc="A web app for solar inverters across customer sites: live power curves and energy totals, plant and "
+              "device drill-down, map-based onboarding, alerts with remedies, and CSV reports, refreshed "
+              "automatically every 15 minutes instead of logged by hand."),
+    dict(title="Sutra: cross-border payments product", year="2026", at="Product Management 101 · Learner's Space",
+         featured=True, domains=["product", "finance"], built=["JTBD personas", "MoSCoW PRD", "Google Stitch", "React MVP"],
+         writeup="projects/sutra.html", thumb="assets/img/sutra/thumb.jpg",
+         desc="A fintech for India's service exporters, taken from discovery to a live MVP: three JTBD personas, "
+              "a competitor-gap map, a MoSCoW-prioritised PRD and roadmap, a 1% + $12/month go-to-market model "
+              "and a 13-screen React app that auto-generates compliance paperwork."),
     dict(title="Portable air-quality monitor", year="2025", at="IIT Bombay · EE 344, team of 4",
          featured=True, domains=["hardware"], built=["Raspberry Pi Pico W", "KiCad", "MicroPython", "3D printing"],
          writeup="projects/aqi-monitor.html", icon="pcb",
@@ -52,6 +61,14 @@ PROJECTS = [
               "recency-weighted Bayesian estimates of consultation time give each patient an expected wait "
               "with an 80% range. Error 9 min, against 21–28 min for simple rules."),
     # archive only
+    dict(title="TinyVLA: vision-language-action study", year="2026", at="Robot learning, built for the Miko roles",
+         domains=["robotics", "aiml"], built=["PyTorch", "MuJoCo", "LoRA"], repo=f"{GH}/tiny-vla"),
+    dict(title="MiniArm-Lab: sim-to-real for a robot arm", year="2026", at="Robotics systems, built for the Miko roles",
+         domains=["robotics", "aiml"], built=["MuJoCo", "SciPy", "PyTorch"], repo=f"{GH}/miniarm-lab"),
+    dict(title="Urban food-delivery analytics dashboard", year="2026", at="Big Data Handling · Learner's Space",
+         domains=["aiml"], built=["PostgreSQL", "Power BI", "DAX"]),
+    dict(title="Nifty 50 trend-following backtest", year="2025", at="Quant 101 · Finance Club",
+         domains=["finance"], built=["Excel", "Moving averages", "VaR"], writeup="projects/finance.html"),
     dict(title="Standard cell library design and characterisation", year="2024", at="IIT Bombay · EE 671, team of 3",
          domains=["vlsi"], built=["NGSpice", "Magic", "Liberty", "LEF"],
          desc="Three cells matched to inverter-1x timing, DRC-clean and LVS-verified, characterised from PEX netlists."),

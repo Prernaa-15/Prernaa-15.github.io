@@ -1,25 +1,37 @@
 <!--meta
 {"title": "Real-time inverter monitoring platform · Selec Controls", "kicker": "Summer internship · Selec Controls Pvt. Ltd., Navi Mumbai · May–Jul 2025",
  "h1": "A real-time <em>inverter monitoring</em> platform",
- "sub": "Inverters at many customer sites were logged by hand. I built a web platform that pulls their data on a schedule and shows live energy readings, trends and defects in one place.",
- "description": "Full-stack internship at Selec Controls: MongoDB and JSON device feeds, multi-site dashboard, automated 15-minute refresh, CSV export, defect flagging.",
- "meta": [["Role", "Full-stack web developer"], ["Stack", "React, Tailwind, Node.js, MongoDB"], ["Data", "JSON feeds from field inverters"], ["Users", "Customers and internal teams"]],
- "next": ["aqi-monitor.html", "Air-quality monitor"]}
+ "sub": "Solar inverters at many customer sites were logged by hand. I built a web platform that pulls their data on a schedule and shows live energy readings, trends, alerts and reports in one place.",
+ "description": "Full-stack internship at Selec Controls: a React and Tailwind web app over MongoDB and JSON inverter feeds, with plant and device views, power curves, alerts with remedies, reports with CSV export and automated 15-minute refresh.",
+ "meta": [["Role", "Full-stack web developer"], ["Stack", "React, Tailwind CSS, Recharts, Google Maps API, Node.js, MongoDB"], ["Data", "JSON feeds from field inverters"], ["Users", "Customers and internal teams"]],
+ "next": ["sutra.html", "Sutra: a cross-border payments product"]}
 -->
+<div class="bignum">
+  <div><b>7 screens</b><span>dashboard, plant, inventory, alerts, reports, profile and settings, plus sign-up and log-in</span></div>
+  <div><b>15 min</b><span>automated refresh that replaced manual logging</span></div>
+  <div><b>Plant → device</b><span>every reading traceable from the fleet down to one inverter</span></div>
+</div>
+
 <h2 id="problem">The problem</h2>
-<p>Inverters deployed at customer sites reported readings as JSON, but nobody could see the fleet at a glance. Consumption had to be logged manually, and faulty devices were noticed late.</p>
+<p>Selec’s solar inverters at customer sites reported readings as JSON, but nobody could see the fleet at a glance. Consumption was logged by hand, customers had no self-service view of their own plants, and faulty devices were noticed late.</p>
 
 <h2 id="built">What I built</h2>
 <ul>
-  <li><b>Ingestion.</b> Device JSON feeds are stored in MongoDB, with one consistent record shape across sites.</li>
-  <li><b>A multi-site dashboard.</b> It shows live energy readings for every deployment on one screen, with per-site drill-down.</li>
-  <li><b>Automated 15-minute refresh.</b> This removed manual logging and lets teams follow consumption patterns and device performance over time.</li>
-  <li><b>CSV export</b> for analysis outside the platform.</li>
-  <li><b>Defect flagging</b> for devices whose readings fall outside expected behaviour.</li>
+  <li><b>Ingestion.</b> Device JSON feeds are stored in MongoDB with one consistent record shape across sites, then refreshed automatically every 15 minutes.</li>
+  <li><b>Dashboard.</b> Current power, energy generated today, this week, this month and in total, the number of active and inactive devices, and an estimate of standard coal saved. A power curve (kW over the day) and energy bars (kWh by month) are drawn with Recharts.</li>
+  <li><b>Plant view.</b> Pick a plant and then all devices or one inverter, and see its power curve with AC voltage, AC current, AC and reactive power, insulation resistance and temperature.</li>
+  <li><b>Inventory and onboarding.</b> Register a plant by clicking its location on a Google Map, and add inverters by serial number, Modbus slave ID and rating.</li>
+  <li><b>Alerts with remedies.</b> Faults are flagged per device with a suggested fix, such as “check PV array wiring”, “check grid voltage” or “ensure proper ventilation”.</li>
+  <li><b>Reports.</b> Choose a plant and device, a period, and download the readings as CSV for analysis outside the platform.</li>
+  <li><b>Accounts.</b> Sign-up with a verification code, log-in, profile and settings pages, and a sidebar layout that works on desktop and mobile.</li>
 </ul>
 
+<h2 id="how">How it was built</h2>
+<p>The front end is a React single-page app styled with Tailwind CSS, with Recharts for the charts and the Google Maps JavaScript API for plant locations. It reads from a Node.js service over MongoDB, which stores the inverter feeds. The code was developed in a shared Git repository with the team.</p>
+
 <h2 id="hardware">The hardware side</h2>
-<p>I also visited the in-house PCB facility and traced the full hardware lifecycle: schematic and layout design, fabrication, automated testing, and the verification protocols that reject defective boards before final printing.</p>
+<p>I also visited the in-house PCB facility and traced the full hardware lifecycle: schematic and layout design, fabrication, automated testing, and the verification protocols that reject defective boards before final printing. Alongside the web work I studied how factories are automated: relay logic and PLCs, HMIs that let an operator change a set-point, SCADA for supervision and data logging, and variable-frequency drives for motors.</p>
 
 <h2 id="link">What I took from it</h2>
 <p>Any multi-device data pipeline has the same shape: many sources, each logging slightly differently, and a need for one validated schema, scheduled ingestion and dashboards that surface bad data early. This was my first experience owning a pipeline that other people relied on every day.</p>
+<div class="callout"><b>Code</b>Built for Selec Controls, so the code stays with the company. I’m happy to walk through the screens and data flow in an interview.</div>

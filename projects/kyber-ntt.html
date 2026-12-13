@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Post-quantum security engine for implantable chips · Prerna Khobragade</title>
-<meta name="description" content="CRYSTALS-Kyber hardware for implantable chips: a 256-point NTT built from one reused 8-point core, with area, power and latency trade-offs.">
+<meta name="description" content="CRYSTALS-Kyber (ML-KEM) hardware for implantable chips: the cost of moving from classical to post-quantum cryptography, and a 256-point NTT built from one reused 8-point core with area, power and latency trade-offs.">
 <meta property="og:title" content="Post-quantum security engine for implantable chips">
-<meta property="og:description" content="CRYSTALS-Kyber hardware for implantable chips: a 256-point NTT built from one reused 8-point core, with area, power and latency trade-offs.">
+<meta property="og:description" content="CRYSTALS-Kyber (ML-KEM) hardware for implantable chips: the cost of moving from classical to post-quantum cryptography, and a 256-point NTT built from one reused 8-point core with area, power and latency trade-offs.">
 <meta name="theme-color" content="#f7f6f2">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=5">
+<link rel="stylesheet" href="../assets/css/style.css?v=6">
 <script>document.documentElement.classList.replace("no-js", "js")</script>
 </head>
 <body>
@@ -26,23 +26,49 @@
   <div class="kicker">Dual Degree Project · EE 593 · Prof. Laxmeesha Somappa · ongoing</div>
   <h1>A post-quantum security engine for <em>implantable</em> chips</h1>
   <p class="sub">Implants talk wirelessly for years. Their encryption has to survive future quantum computers while fitting into a tiny area and power budget.</p>
-  <dl class="meta"><div><dt>Role</dt><dd>Architecture and RTL for the NTT datapath</dd></div><div><dt>Algorithm</dt><dd>CRYSTALS-Kyber (ML-KEM)</dd></div><div><dt>Focus</dt><dd>Area, power, latency</dd></div><div><dt>Code</dt><dd>Private (lab project)</dd></div></dl>
+  <dl class="meta"><div><dt>Role</dt><dd>Architecture study and RTL for the NTT datapath</dd></div><div><dt>Algorithm</dt><dd>CRYSTALS-Kyber (ML-KEM)</dd></div><div><dt>Focus</dt><dd>Area, power, latency</dd></div><div><dt>Status</dt><dd>Ongoing; code private (lab project)</dd></div></dl>
 </header>
 <div class="article">
-  <nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#ntt">Why the NTT dominates</a><a href="#built">What I’m building</a><a href="#link">What carries over</a></nav>
+  <nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#start">Where the project starts</a><a href="#cost">What post-quantum costs</a><a href="#ntt">Why the NTT dominates</a><a href="#built">What I’m building</a><a href="#refs">What I studied first</a><a href="#link">What carries over</a></nav>
   <div class="prose">
 <h2 id="problem">The problem</h2>
-<p>An implant such as a neural interface or a cardiac device has to authenticate and encrypt its radio link for a lifetime measured in years. Classical public-key schemes like RSA and ECC can be broken by a large quantum computer. CRYSTALS-Kyber, standardised by NIST as ML-KEM, is a lattice-based replacement. But a direct hardware implementation is too large and too power-hungry for a chip that runs from a tiny battery or harvested energy.</p>
+<p>An implant such as a deep-brain stimulator or a cardiac device has to authenticate and encrypt its radio link for a lifetime measured in years. Classical public-key schemes like RSA and elliptic-curve cryptography (ECC) can be broken by a large quantum computer running Shor’s algorithm. CRYSTALS-Kyber, standardised by NIST in 2024 as <b>ML-KEM</b>, is the lattice-based replacement for key exchange. But a direct hardware implementation is too large and too power-hungry for a chip that runs from a tiny battery or harvested energy.</p>
+
+<h2 id="start">Where the project starts</h2>
+<p>My lab has already built a power-aware security engine for implantable neural stimulators: AES-128 decryption plus a <b>sequence tracker</b> that blocks replayed commands, verified on an FPGA and implemented in 65 nm CMOS in <b>0.09 mm² at 45 µW</b> (Garg, Amritkar, Vijayakumaran and Somappa). It protects the data with a shared symmetric key. My project asks the next question: how do the implant and its programmer <em>agree</em> on that key in a way a future quantum computer can’t break, within a budget of that order?</p>
+
+<h2 id="cost">What post-quantum costs</h2>
+<p>Before designing, I compiled what moving from a classical stack (AES + ECC P-256) to a post-quantum one (AES + ML-KEM-768) costs in hardware. The figures are rough ranges collected from published implementations, not my own measurements:</p>
+<table>
+  <tr><th>Metric</th><th>AES + ECC P-256</th><th>AES + ML-KEM-768</th></tr>
+  <tr><td>Security against quantum computers</td><td>broken by Shor’s algorithm</td><td>resistant</td></tr>
+  <tr><td>Gate count (ASIC)</td><td>80k–180k GE</td><td>150k–350k GE</td></tr>
+  <tr><td>Silicon area</td><td>0.25–0.60 mm²</td><td>0.50–1.20 mm²</td></tr>
+  <tr><td>SRAM</td><td>4–16 KB</td><td>32–128 KB</td></tr>
+  <tr><td>Public key / ciphertext</td><td>64 B / ~64 B</td><td>1,184 B / 1,088 B</td></tr>
+  <tr><td>Dynamic power</td><td>2–10 mW</td><td>5–25 mW</td></tr>
+  <tr><td>Energy per key exchange</td><td>50–300 µJ</td><td>100–800 µJ</td></tr>
+  <tr><td>Key-exchange latency</td><td>1–20 ms</td><td>0.1–5 ms</td></tr>
+  <tr><td>Parallelism and pipelining</td><td>moderate</td><td>very high</td></tr>
+</table>
+<p>The picture is clear: post-quantum is <b>faster and future-proof, but roughly twice the area and several times the memory and key size</b>. For an implant that means fewer years of battery unless the hardware is designed around its biggest block. In Kyber that block is the NTT.</p>
 
 <h2 id="ntt">Why the NTT dominates</h2>
-<p>Kyber works with polynomials of 256 coefficients modulo q = 3329. Multiplying two of them naively takes 256² coefficient products. The number-theoretic transform (an FFT over integers mod q) reduces this to O(n log n) butterflies plus a point-wise product. So the NTT datapath is where the area, the power and most of the latency go.</p>
+<p>Kyber works with polynomials of 256 coefficients modulo q = 3329. Multiplying two of them naively takes 256² coefficient products. The number-theoretic transform (an FFT over integers mod q) reduces this to O(n log n) butterflies plus a point-wise product. So the NTT datapath is where the area, the power and most of the latency go. Because q − 1 = 3328 = 2⁸ × 13, Kyber’s NTT stops one layer early and ends in 128 products of degree-1 polynomials.</p>
 
 <h2 id="built">What I’m building</h2>
 <ul>
   <li><b>A 256-point NTT from one 8-point core.</b> Instead of instantiating a full 256-point butterfly network, the transform is decomposed into 8-point sub-transforms. One 8-point core is reused across 32 transforms, which reduces the effective area of the chip.</li>
   <li><b>Butterfly pipelining and scheduling.</b> The core is pipelined, and the order in which coefficients and twiddle factors are fetched is scheduled so the core stays busy without extra memory ports.</li>
-  <li><b>Karatsuba in the point-wise products.</b> Kyber’s product step multiplies pairs of degree-1 polynomials. Karatsuba trades one of the four multiplications for additions, and multipliers are the expensive cells.</li>
+  <li><b>Karatsuba in the point-wise products.</b> Each of the 128 degree-1 products needs four multiplications done directly; Karatsuba does it with three plus a few additions, and multipliers are the expensive cells.</li>
   <li><b>Profiling.</b> Each architectural choice is measured for area, power and latency, so the trade-off is a curve rather than a guess.</li>
+</ul>
+
+<h2 id="refs">What I studied first</h2>
+<ul>
+  <li>NIST’s report on post-quantum cryptography (NISTIR 8105), for why the migration is needed and how the standards were chosen.</li>
+  <li>A compact, CCA-secure FPGA implementation of CRYSTALS-Kyber and an open-source Kyber hardware repository, as reference architectures for the NTT and memory layout.</li>
+  <li>The lab’s AES-128 security engine with sequence tracker, as the power and area target to stay close to.</li>
 </ul>
 
 <h2 id="link">What carries over</h2>
