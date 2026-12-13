@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,105 +8,125 @@
 <meta property="og:title" content="Prerna Khobragade · Electrical Engineer">
 <meta property="og:description" content="Hardware security, low-power neural interfaces, embedded systems, data and software. Projects and coursework.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#f6f8fb">
+<meta name="theme-color" content="#f7f6f2">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/home.css?v=3">
+<script>document.documentElement.classList.replace("no-js", "js")</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
-<div class="spotlight" aria-hidden="true"></div>
 
-<div class="shell">
-  <header class="side">
-    <div>
-      <h1>Prerna Khobragade</h1>
-      <p class="role">Electrical Engineer <span>·</span> IIT Bombay</p>
+<header class="bar">
+  <div class="bar-in">
+    <a class="mark" href="#top" aria-label="Prerna Khobragade, back to top"><span class="glyph" aria-hidden="true">PK</span><span class="mark-name">Prerna Khobragade</span></a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#archive">Archive</a></li>
+        <li><a href="#coursework">Coursework</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="content">
+  <section class="masthead" id="top" aria-label="Introduction">
+    <div class="intro">
+      <p class="role">Electrical Engineer <span aria-hidden="true">/</span> IIT Bombay</p>
+      <h1>Prerna<br>Khobragade</h1>
       <p class="lede">B.Tech + M.Tech in Integrated Circuits &amp; Systems. I design hardware that is secure, efficient and measurable, and the data and software systems around it.</p>
-      <div class="status"><i></i>Graduating 2027 · open to full-time roles</div>
-
-      <nav aria-label="Sections">
-        <ul class="toc-main">
-          <li><a href="#about">About</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#archive">Archive</a></li>
-          <li><a href="#coursework">Coursework</a></li>
-          <li><a href="#skills">Skills</a></li>
-                  </ul>
-      </nav>
-
-      <figure class="scope" aria-hidden="true">
-        <canvas id="scope"></canvas>
-        <figcaption class="legend"><span><b>CH1</b> 1 V/div</span><span><b class="c2">CH2</b> PWM</span><span>2 ms/div</span></figcaption>
-      </figure>
+      <p class="status"><i aria-hidden="true"></i>Graduating 2027 · open to full-time roles</p>
+      <ul class="contact-links" aria-label="Links">
+        <li><a href="https://github.com/Prernaa-15" target="_blank" rel="noopener" aria-label="GitHub">{{GITHUB_ICON}}<span>GitHub</span></a></li>
+        <li><a href="https://www.linkedin.com/in/prernakhobragade/" target="_blank" rel="noopener" aria-label="LinkedIn">{{LINKEDIN_ICON}}<span>LinkedIn</span></a></li>
+        <li><a class="mail" href="mailto:prernakhobragade52@gmail.com">prernakhobragade52@gmail.com</a></li>
+      </ul>
     </div>
+    <dl class="spec" aria-label="Highlights">
+      <div><dt>SAIL PM’s Trophy</dt><dd>scholarship for academic performance</dd></div>
+      <div><dt>NCFM · 82%</dt><dd>NSE financial modelling certification</dd></div>
+      <div><dt>16 students</dt><dd>taught weekly as Makerspace TA</dd></div>
+    </dl>
+  </section>
 
-    <ul class="social" aria-label="Links">
-      <li><a href="https://github.com/Prernaa-15" target="_blank" rel="noopener" aria-label="GitHub">{{GITHUB_ICON}}</a></li>
-      <li><a href="https://www.linkedin.com/in/prernakhobragade/" target="_blank" rel="noopener" aria-label="LinkedIn">{{LINKEDIN_ICON}}</a></li>
-      <li><a class="mail" href="mailto:prernakhobragade52@gmail.com">prernakhobragade52@gmail.com</a></li>
-    </ul>
-  </header>
-
-  <main class="content" id="content">
-    <section id="about" aria-label="About">
-      <div class="sec-head"><span class="idx">01</span><h2>About</h2></div>
+  <section class="sec" id="about" aria-labelledby="h-about">
+    <h2 id="h-about">About</h2>
+    <div class="body prose">
       <p>I’m a final-year dual-degree student in <b>Electrical Engineering at IIT Bombay</b>, specialising in integrated circuits and systems. My dual degree project is a <a href="projects/kyber-ntt.html">post-quantum security engine for implantable chips</a>, where every gate of area and microwatt of power counts. Before that I designed the <a href="projects/mibmi.html">onset-detection module</a> for a hardware-efficient brain–machine interface decoder.</p>
       <p>Around the chip work I’ve built embedded and data systems: a custom-PCB air-quality monitor, a real-time inverter monitoring platform at <b>Selec Controls</b>, and statistical models for markets and clinic operations. I care about results that hold up to measurement: characterised cells, validated data and held-out tests.</p>
       <p>I teach in the <b>MS 101 Makerspace</b> and mentor students in financial modelling and portfolio theory.</p>
-      <div class="stats reveal">
-        <div><b>SAIL PM’s Trophy</b><span>scholarship for academic performance</span></div>
-        <div><b>NCFM · 82%</b><span>NSE financial modelling certification</span></div>
-        <div><b>16 students</b><span>taught weekly as Makerspace TA</span></div>
-      </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="experience" aria-label="Experience">
-      <div class="sec-head"><span class="idx">02</span><h2>Experience &amp; research</h2></div>
-      <ol class="cards">
-{{EXPERIENCE}}
-      </ol>
-    </section>
-
-    <section id="projects" aria-label="Projects">
-      <div class="sec-head"><span class="idx">03</span><h2>Selected projects</h2></div>
+  <section class="sec" id="projects" aria-labelledby="h-projects">
+    <h2 id="h-projects">Selected projects</h2>
+    <div class="body">
       <div class="filters" role="group" aria-label="Filter projects by domain">{{FILTERS}}</div>
-      <ul class="cards" id="project-list">
+      <p class="filter-status" id="filter-status" aria-live="polite"></p>
+      <ul class="projects" id="project-list">
 {{PROJECTS}}
       </ul>
-      <a class="more" href="#archive">See every project, including course work <span>→</span></a>
-    </section>
+      <p class="empty" id="project-empty" hidden>No featured project in this domain. The matching work is listed in the <a href="#archive">archive</a>.</p>
+      <a class="more" href="#archive">See every project, including course work <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
 
-    <section id="archive" aria-label="Project archive">
-      <div class="sec-head"><span class="idx">04</span><h2>Archive</h2></div>
-      <div class="table-wrap reveal">
+  <section class="sec" id="experience" aria-labelledby="h-experience">
+    <h2 id="h-experience">Experience &amp; research</h2>
+    <div class="body">
+      <ol class="timeline">
+{{EXPERIENCE}}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="archive" aria-labelledby="h-archive">
+    <h2 id="h-archive">Archive</h2>
+    <div class="body">
+      <div class="table-wrap">
         <table class="archive">
-          <thead><tr><th>Year</th><th>Project</th><th class="at">Made at</th><th class="w">Built with</th><th>Link</th></tr></thead>
+          <thead><tr><th scope="col">Year</th><th scope="col">Project</th><th scope="col" class="at">Made at</th><th scope="col" class="w">Built with</th><th scope="col">Link</th></tr></thead>
           <tbody>
 {{ARCHIVE}}
           </tbody>
         </table>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="coursework" aria-label="Coursework">
-      <div class="sec-head"><span class="idx">05</span><h2>Coursework by domain</h2></div>
-      <div class="domains">
+  <section class="sec" id="coursework" aria-labelledby="h-coursework">
+    <h2 id="h-coursework">Coursework by domain</h2>
+    <div class="body domains">
 {{COURSES}}
-      </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="skills" aria-label="Skills">
-      <div class="sec-head"><span class="idx">06</span><h2>Skills &amp; tools</h2></div>
-      <dl class="skills reveal">{{SKILLS}}</dl>
-    </section>
+  <section class="sec" id="skills" aria-labelledby="h-skills">
+    <h2 id="h-skills">Skills &amp; tools</h2>
+    <div class="body">
+      <dl class="skills">{{SKILLS}}</dl>
+    </div>
+  </section>
 
-
-  </main>
-</div>
-<script src="assets/js/main.js" defer></script>
+  <footer class="sec foot" id="contact" aria-labelledby="h-contact">
+    <h2 id="h-contact">Contact</h2>
+    <div class="body">
+      <p class="foot-mail"><a href="mailto:prernakhobragade52@gmail.com">prernakhobragade52@gmail.com</a></p>
+      <ul class="foot-links">
+        <li><a href="https://github.com/Prernaa-15" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.linkedin.com/in/prernakhobragade/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+        <li><a href="#top">Back to top <span aria-hidden="true">↑</span></a></li>
+      </ul>
+    </div>
+  </footer>
+</main>
+<script src="assets/js/main.js?v=2" defer></script>
 <script src="assets/js/volt.js" defer></script>
 <script src="assets/js/miko-popup.js" defer></script>
 </body>

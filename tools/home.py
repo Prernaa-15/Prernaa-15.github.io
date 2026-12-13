@@ -163,30 +163,31 @@ I = {
 
 # Line-art thumbnails for projects without a figure (amber on dark, in the spirit of a datasheet diagram)
 THUMBS = {
-    "ntt": '<svg viewBox="0 0 160 100" fill="none" stroke="#1f5eff" stroke-width="1.4"><g opacity=".9">'
-           + "".join(f'<circle cx="{x}" cy="{y}" r="2.2" fill="#1f5eff"/>' for x in (20, 60, 100, 140) for y in (15, 38, 62, 85))
+    "ntt": '<svg viewBox="0 0 160 100" fill="none" stroke="#1f4fd1" stroke-width="1.4"><g opacity=".9">'
+           + "".join(f'<circle cx="{x}" cy="{y}" r="2.2" fill="#1f4fd1"/>' for x in (20, 60, 100, 140) for y in (15, 38, 62, 85))
            + '<path d="M20 15 60 38M20 38 60 15M20 62 60 85M20 85 60 62M60 15 100 62M60 62 100 15M60 38 100 85M60 85 100 38M100 15 140 15M100 38 140 38M100 62 140 62M100 85 140 85" stroke-opacity=".75"/></g>'
-           + '<text x="80" y="98" fill="#6b7788" font-family="monospace" font-size="7" text-anchor="middle" stroke="none">NTT butterfly</text></svg>',
-    "spike": '<svg viewBox="0 0 160 100" fill="none" stroke-width="1.4"><path d="M8 60h28l4-4 4 4h10l3-30 4 52 3-22h12l3-26 4 44 3-18h10l2-6 3 6h50" stroke="#1f5eff"/>'
-             '<path d="M57 14v74" stroke="#0f9f8f" stroke-dasharray="3 3"/><text x="60" y="20" fill="#0f9f8f" font-family="monospace" font-size="7" stroke="none">onset</text></svg>',
-    "pcb": '<svg viewBox="0 0 160 100" fill="none" stroke="#1f5eff" stroke-width="1.4"><rect x="18" y="12" width="124" height="76" rx="6" stroke-opacity=".6"/>'
+           + '<text x="80" y="98" fill="#5c616b" font-family="monospace" font-size="7" text-anchor="middle" stroke="none">NTT butterfly</text></svg>',
+    "spike": '<svg viewBox="0 0 160 100" fill="none" stroke-width="1.4"><path d="M8 60h28l4-4 4 4h10l3-30 4 52 3-22h12l3-26 4 44 3-18h10l2-6 3 6h50" stroke="#1f4fd1"/>'
+             '<path d="M57 14v74" stroke="#b2400b" stroke-dasharray="3 3"/><text x="60" y="20" fill="#b2400b" font-family="monospace" font-size="7" stroke="none">onset</text></svg>',
+    "pcb": '<svg viewBox="0 0 160 100" fill="none" stroke="#1f4fd1" stroke-width="1.4"><rect x="18" y="12" width="124" height="76" rx="6" stroke-opacity=".6"/>'
            '<rect x="56" y="34" width="40" height="30" rx="2"/><path d="M96 42h22v-16h14M96 56h28v18M56 44H32V24M56 54H38v20h-8" stroke-opacity=".85"/>'
            '<circle cx="132" cy="26" r="3"/><circle cx="124" cy="74" r="3"/><circle cx="32" cy="24" r="3"/><circle cx="30" cy="74" r="3"/>'
-           '<text x="76" y="52" fill="#6b7788" font-family="monospace" font-size="7" text-anchor="middle" stroke="none">RP2040</text></svg>',
-    "dash": '<svg viewBox="0 0 160 100" fill="none" stroke-width="1.4"><rect x="14" y="12" width="132" height="76" rx="6" stroke="#c5d3e6"/>'
-            '<path d="M24 70 44 58l14 6 16-20 14 10 16-18 14 8 14-12" stroke="#1f5eff"/>'
-            '<path d="M24 76h112" stroke="#c5d3e6"/><circle cx="130" cy="24" r="3" fill="#ef4444" stroke="none"/>'
-            '<text x="24" y="26" fill="#6b7788" font-family="monospace" font-size="7" stroke="none">site 07 · kWh</text></svg>',
+           '<text x="76" y="52" fill="#5c616b" font-family="monospace" font-size="7" text-anchor="middle" stroke="none">RP2040</text></svg>',
+    "dash": '<svg viewBox="0 0 160 100" fill="none" stroke-width="1.4"><rect x="14" y="12" width="132" height="76" rx="6" stroke="#cfcabd"/>'
+            '<path d="M24 70 44 58l14 6 16-20 14 10 16-18 14 8 14-12" stroke="#1f4fd1"/>'
+            '<path d="M24 76h112" stroke="#cfcabd"/><circle cx="130" cy="24" r="3" fill="#ef4444" stroke="none"/>'
+            '<text x="24" y="26" fill="#5c616b" font-family="monospace" font-size="7" stroke="none">site 07 · kWh</text></svg>',
 }
 
 esc = html.escape
 label = dict(DOMAINS)
 
 
-def project_card(p):
+def project_card(p, lead=False):
     href = p.get("repo") or p.get("writeup")
+    external = href.startswith("http")
     dom = " ".join(p["domains"])
-    thumb = (f'<div class="thumb"><img src="{p["thumb"]}" alt="" loading="lazy"></div>' if p.get("thumb")
+    thumb = (f'<div class="thumb"><img src="{p["thumb"]}" alt="" loading="lazy" width="320" height="200"></div>' if p.get("thumb")
              else f'<div class="thumb svg" aria-hidden="true">{THUMBS[p["icon"]]}</div>')
     badge = '<span class="badge">Private code</span>' if p.get("private") else ""
     links = []
@@ -196,16 +197,17 @@ def project_card(p):
         links.append(f'<a href="{p["live"]}" target="_blank" rel="noopener">{I["ext"]}Live demo</a>')
     if p.get("writeup") and p.get("repo"):
         links.append(f'<a href="{p["writeup"]}">{I["doc"]}Write-up</a>')
-    ext = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
+    ext = ' target="_blank" rel="noopener"' if external else ""
+    arrow = "↗" if external else "→"
     chips = "".join(f"<li>{esc(b)}</li>" for b in p["built"])
-    return f'''<li class="card project reveal" data-domains="{dom}">
+    return f'''<li class="project{" lead" if lead else ""}" data-domains="{dom}">
   {thumb}
-  <div>
-    <h3><a href="{href}"{ext}>{esc(p["title"])}<span class="arrow">↗</span></a>{badge}</h3>
-    <div class="when" style="margin-top:2px">{esc(p["at"])} · {p["year"]}</div>
-    <p>{esc(p["desc"])}</p>
+  <div class="p-body">
+    <p class="meta">{esc(p["at"])} · {p["year"]}</p>
+    <h3><a href="{href}"{ext}>{esc(p["title"])}<span class="arrow" aria-hidden="true">{arrow}</span></a>{badge}</h3>
+    <p class="desc">{esc(p["desc"])}</p>
     {f'<div class="links">{"".join(links)}</div>' if links else ""}
-    <ul class="chips">{chips}</ul>
+    <ul class="tags" aria-label="Built with">{chips}</ul>
   </div>
 </li>'''
 
@@ -213,29 +215,29 @@ def project_card(p):
 def archive_row(p):
     dom = " ".join(p["domains"])
     if p.get("repo"):
-        link = f'<a href="{p["repo"]}" target="_blank" rel="noopener">GitHub ↗</a>'
+        link = f'<a href="{p["repo"]}" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>'
     elif p.get("writeup"):
-        link = f'<a href="{p["writeup"]}">Write-up →</a>'
+        link = f'<a href="{p["writeup"]}">Write-up <span aria-hidden="true">→</span></a>'
     else:
-        link = '<span class="na">course</span>'
-    return (f'<tr data-domains="{dom}"><td class="y">{p["year"]}</td><td class="t">{esc(p["title"])}</td>'
+        link = '<span class="na" aria-label="No public link">—</span>'
+    return (f'<tr data-domains="{dom}"><td class="y">{p["year"]}</td>'
+            f'<td class="t">{esc(p["title"])}<span class="at-sub">{esc(p["at"])}</span></td>'
             f'<td class="at">{esc(p["at"])}</td><td class="w">{esc(", ".join(p["built"][:3]))}</td><td class="l">{link}</td></tr>')
 
 
 def exp_card(e):
     title = esc(e["title"])
-    h = (f'<a href="{e["href"]}">{title} <span class="org">· {esc(e["org"])}</span><span class="arrow">↗</span></a>'
-         if e.get("href") else f'{title} <span class="org">· {esc(e["org"])}</span>')
+    h = (f'<a href="{e["href"]}">{title}<span class="arrow" aria-hidden="true">→</span></a>' if e.get("href") else title)
     chips = "".join(f"<li>{esc(c)}</li>" for c in e["chips"])
-    return f'''<li class="card reveal">
-  <div class="when">{e["when"]}</div>
-  <div><h3>{h}</h3><p>{esc(e["text"])}</p><ul class="chips">{chips}</ul></div>
+    return f'''<li class="entry">
+  <p class="when">{e["when"]}</p>
+  <div><h3>{h}</h3><p class="org">{esc(e["org"])}</p><p class="desc">{esc(e["text"])}</p><ul class="tags">{chips}</ul></div>
 </li>'''
 
 
 def course_block(icon, title, items, wide):
     lis = "".join(f'<li>{esc(c)}{f"<small>{esc(n)}</small>" if n else ""}</li>' for c, n in items)
-    return f'<div class="domain reveal{" wide" if wide else ""}"><h3>{I[icon]}{esc(title)}</h3><ul>{lis}</ul></div>'
+    return f'<div class="domain{" wide" if wide else ""}"><h3>{esc(title)}</h3><ul>{lis}</ul></div>'
 
 
 def render(template):
@@ -249,7 +251,7 @@ def render(template):
     skills = "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in SKILLS)
     return (template
             .replace("{{FILTERS}}", filters)
-            .replace("{{PROJECTS}}", "\n".join(project_card(p) for p in featured))
+            .replace("{{PROJECTS}}", "\n".join(project_card(p, lead=i < 2) for i, p in enumerate(featured)))
             .replace("{{ARCHIVE}}", "\n".join(archive_row(p) for p in sorted(PROJECTS, key=lambda p: p["year"], reverse=True)))
             .replace("{{EXPERIENCE}}", "\n".join(exp_card(e) for e in EXPERIENCE))
             .replace("{{COURSES}}", "\n".join(course_block(*c) for c in COURSES))
