@@ -93,11 +93,11 @@
         <h3 style="margin-top:12px"><a href="projects/tiny-vla.html">TinyVLA</a></h3>
         <p class="sub">One model, two robot arms with different action sizes, driven by camera images and language.</p>
         <div class="tags"><span class="tag role">VLA &amp; World Models</span><span class="tag">PyTorch</span><span class="tag">MuJoCo rendering</span><span class="tag">LoRA</span></div>
-        <p>A small vision-language backbone is pre-trained on grounding (“where is the red ball?”), then given a new action branch and fine-tuned four ways: from scratch, frozen, LoRA and full. Embodiment conditioning lets one checkpoint drive a 2-DoF and a 3-DoF arm. A world-action model predicts where an action chunk will take the tip and selects among candidate chunks. Every run is tracked by seed, config and data hash.</p>
+        <p>A small vision-language backbone is pre-trained on grounding (“where is the red ball?”), then given a new action branch and fine-tuned four ways: from scratch, frozen, LoRA and full. Embodiment conditioning lets one checkpoint drive a 2-DoF and a 3-DoF arm. Co-training with the other arm more than doubles success on a data-poor robot. A world-action model used to pick among candidate actions turned out to <i>hurt</i> a good policy, a negative result I report with the reason. Every run is tracked by seed, config and data hash.</p>
         <div class="metrics" id="vla-metrics">
-          <div><b data-k="full">—</b><span>success, full fine-tune (2 arms, 2 seeds)</span></div>
-          <div><b data-k="lora">—</b><span>success with LoRA, training a fraction of the weights</span></div>
-          <div><b data-k="runs">—</b><span>tracked runs in the ablation index</span></div>
+          <div><b>3% → 81%</b><span>success from scratch vs pre-trained frozen backbone (2 arms, 2 seeds)</span></div>
+          <div><b>12.5% → 32.5%</b><span>data-poor arm, co-trained with the other embodiment</span></div>
+          <div><b>13</b><span>tracked runs in the ablation index</span></div>
         </div>
         <a class="readmore" href="projects/tiny-vla.html">Read the write-up <span>→</span></a>
       </div>

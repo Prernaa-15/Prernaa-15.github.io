@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TinyVLA: one model, two robot arms · Prerna Khobragade</title>
+<meta name="description" content="Small VLA study: VL pre-training on grounding, action branch from scratch, LoRA vs frozen vs full fine-tuning, multi-embodiment conditioning, data-mix study, world-action model for action selection.">
+<meta property="og:title" content="TinyVLA: one model, two robot arms">
+<meta property="og:description" content="Small VLA study: VL pre-training on grounding, action branch from scratch, LoRA vs frozen vs full fine-tuning, multi-embodiment conditioning, data-mix study, world-action model for action selection.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="mark">PK</span>Prerna Khobragade</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <ul id="menu"><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#research">Research</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#notes">Notes</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+</div></nav>
+<main id="main">
+<header class="article-head"><div class="wrap">
+  <div class="kicker">Vision-language-action · built December 2026</div>
+  <h1>TinyVLA</h1>
+  <p class="sub">One vision-language-action model that drives a 2-joint and a 3-joint arm from camera images and instructions. Built small enough to run every ablation on a laptop CPU, with every run tracked by seed, config and data hash.</p>
+  <dl class="meta"><div><dt>Built by</dt><dd>Prerna Khobragade (solo)</dd></div><div><dt>Tools</dt><dd>PyTorch, MuJoCo rendering</dd></div><div><dt>Reproduce</dt><dd><code>python run_experiments.py</code></dd></div><div><dt>Code</dt><dd><a href="https://github.com/Prernaa-15/tiny-vla">github.com/Prernaa-15/tiny-vla</a></dd></div></dl>
+</div></header>
+<div class="wrap article">
+  <nav class="toc" aria-label="On this page"><a href="#task">The task</a><a href="#model">The model</a><a href="#finetune">How to adapt the backbone</a><a href="#embodiment">One model, two action spaces</a><a href="#data">Data composition for a low-data robot</a><a href="#wam">World model for action selection: a negative result</a><a href="#debug">The first version failed</a><a href="#tracking">Experiment management</a><a href="#limits">What this is and isn’t</a></nav>
+  <div class="prose">
+<div class="bignum">
+  <div><b>2.5% → 81%</b><span>mean success from scratch vs a pre-trained, frozen backbone (same steps)</span></div>
+  <div><b>12.5% → 32.5%</b><span>low-data arm when co-trained with the other embodiment</span></div>
+  <div><b>13 runs</b><span>tracked by seed, config, data hash and commit</span></div>
+</div>
+
+<h2 id="task">The task</h2>
+<p>MuJoCo table-top scenes with three coloured balls, seen by a 64×64 top-down camera. The instruction names one ball. The model outputs a chunk of 4 joint-target changes, padded to 3 dimensions with a joint mask, so one network can drive a 2-joint arm and a 3-joint arm. Success means the tip ends within 3 cm of the named ball.</p>
+<figure><img src="../assets/img/tinyvla/scenes.png" alt="Camera frames before and after reaching for the named ball, for both arms" loading="lazy"><figcaption>Expert demonstrations for both embodiments, same scenes and instructions.</figcaption></figure>
+
+<h2 id="model">The model</h2>
+<ul>
+  <li><b>Vision-language backbone.</b> A CNN with coordinate channels, modulated by the instruction (FiLM), produces 16 spatial-softmax keypoints. Each keypoint becomes a token, and a small transformer fuses keypoint, word, proprioception and embodiment tokens.</li>
+  <li><b>Pre-training</b> on grounding: predict where the named ball is. Held-out error is <b>0.30 cm</b>.</li>
+  <li><b>Action branch from scratch:</b> an MLP on the fused CLS token, the proprio token and the keypoints, predicting a 4-step action chunk.</li>
+  <li><b>LoRA written by hand:</b> rank-8 adapters on every attention and MLP projection, with B initialised to zero so training starts from the pre-trained model.</li>
+  <li><b>World-action model:</b> from the current features and a candidate chunk, predict the tip after each step and how the keypoints move.</li>
+</ul>
+
+<h2 id="finetune">How to adapt the backbone</h2>
+<figure><img src="../assets/img/tinyvla/ablation_finetune.png" alt="Success for scratch, frozen, LoRA and full fine-tuning on both arms" loading="lazy"><figcaption>Same data, same 1,500 steps, 2 seeds each, 40 fixed evaluation scenes per arm.</figcaption></figure>
+<p>Pre-training is what makes the policy work: from scratch, the model never learns to ground the instruction within the budget. With only 12k frames of action data, <b>freezing the backbone (85% / 76%) or LoRA (80% / 74%) beats full fine-tuning (75% / 69%)</b>. Updating everything slowly erodes the grounding, and full fine-tuning also transfers worse to phrasings never seen in training (64% / 53%).</p>
+
+<h2 id="embodiment">One model, two action spaces</h2>
+<figure><img src="../assets/img/tinyvla/ablation_conditioning.png" alt="Success for three embodiment conditioning strategies" loading="lazy"></figure>
+<p>An embodiment token, no token, and separate heads all land within the ±14-point uncertainty of 40 trials. That is a result too: here the arm is visible in the image and the joint mask identifies it, so explicit conditioning adds little. It should matter when embodiments look alike but act differently, and that is the experiment I’d run next.</p>
+
+<h2 id="data">Data composition for a low-data robot</h2>
+<figure><img src="../assets/img/tinyvla/ablation_data_mix.png" alt="Success on the 3-joint arm for three data mixes" loading="lazy"></figure>
+<p>With only 40 episodes of the 3-joint arm, training on that arm alone reaches 12.5%. Adding 200 episodes from the <i>other</i> arm raises it to 30%, and 50/50 sampling to 32.5%. Shared perception and language transfer across embodiments. The per-embodiment action skill is what the scarce data has to supply.</p>
+
+<h2 id="wam">World model for action selection: a negative result</h2>
+<figure><img src="../assets/img/tinyvla/wam_selection.png" alt="Success with and without world-model action selection" loading="lazy"></figure>
+<p>The world-action model predicts the tip 4 steps ahead with 5.2 cm error, compared with 8.7 cm for a “nothing moves” baseline. Used to pick the best of 16 candidate chunks, it <b>hurt</b> every good policy (arm3: 72.5% → 32.5%, paired p = 0.0001) and only nudged the weak one (12.5% → 15%). A selector can only help when its error is smaller than the policy’s, and 5 cm can’t rank actions for a 3 cm target. Next I’d train it on multi-step rollouts and use it to <i>reject</i> clearly bad chunks rather than take an argmin.</p>
+
+<h2 id="debug">The first version failed</h2>
+<p>My first full run used 4×4 CNN patch tokens and epoch-based training. Grounding sat at about 21 cm, the error of always guessing the average position, and the policy scored 0–2.5%. I stopped the suite instead of running ablations on a broken model, and checked in order:</p>
+<ol>
+  <li><b>Data.</b> Red-pixel centroids correlate 0.9999 with the logged ball position, so it isn’t the labels.</li>
+  <li><b>Resolution.</b> An 8×8 grid didn’t help either.</li>
+  <li><b>Optimisation.</b> A tiny keypoint CNN stayed at the mean for ~600 steps, then dropped to 2.5 cm by step 1,200. My runs had stopped after ~94 steps per epoch.</li>
+</ol>
+<p>Spatial-softmax keypoint tokens and step-based training fixed it, and grounding reached 0.30 cm.</p>
+
+<h2 id="tracking">Experiment management</h2>
+<ul>
+  <li>Each run writes its full config, seed, metrics, training-data hash and git commit. <code>runs/index.csv</code> lists them all.</li>
+  <li>Demonstrations are generated from seeds and cached as versioned files, and evaluation scenes are fixed, so every comparison is paired.</li>
+  <li>The runner skips finished runs, so a crash costs one run, not the suite.</li>
+</ul>
+
+<h2 id="limits">What this is and isn’t</h2>
+<p>This is a toy-scale study: 64×64 images, templated language, CPU training. It isn’t a claim about large VLAs. The point is the method, which carries over to real backbones such as OpenVLA or π0-style models: controlled ablations with seeds and confidence, explicit multi-embodiment conditioning, data-mix experiments, and honest reporting when an idea (here, world-model selection) doesn’t work yet.</p>
+  </div>
+</div>
+<div class="wrap next"><a href="../index.html">← Home</a><a href="miniarm-lab.html">MiniArm-Lab →</a></div>
+</main>
+<footer><div class="wrap"><span>© <span data-year></span> Prerna Khobragade · Mumbai</span><a href="mailto:prernakhobragade52@gmail.com">prernakhobragade52@gmail.com</a></div></footer>
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>

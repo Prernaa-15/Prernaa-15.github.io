@@ -223,14 +223,16 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   .sec-head, .tl { grid-template-columns: 1fr; gap: 8px; }
   .arm-figure { max-width: 460px; }
 }
-@media (max-width: 640px) {
-  body { font-size: 16px; }
-  .wrap { padding: 0 20px; }
+@media (max-width: 780px) {
   .nav ul { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0;
-    background: var(--paper); border-bottom: 1px solid var(--rule); padding: 8px 20px 16px; }
+    background: var(--paper); border-bottom: 1px solid var(--rule); padding: 8px 24px 16px; }
   .nav ul.open { display: flex; }
   .nav ul a { display: block; padding: 10px 0; }
   .menu-btn { display: block; }
+}
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 20px; }
   .cards, .notes, .bignum { grid-template-columns: 1fr; }
   .facts { grid-template-columns: 1fr 1fr; }
   .facts div:nth-child(3) { border-left: 0; padding-left: 0; }
