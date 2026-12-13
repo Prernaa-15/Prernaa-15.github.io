@@ -154,15 +154,15 @@ footer a{color:var(--ink)}
   <h2>Everything you asked for, with proof</h2>
   <p class="intro">Each card is one thing the two job descriptions and the screening form ask about, and where I’ve actually done it. Every number links to code you can run.</p>
   <div class="map">
-    <div class="card"><div class="ico" style="background:#fff3c4">🧠</div><div><span class="for">VLA role</span><h3>Pre-train a vision-language backbone</h3><p>Grounding pre-training (“where is the red ball?”) before any action data: held-out error 0.30 cm.</p><a class="ev" href="../projects/tiny-vla.html#model">TinyVLA · model</a></div></div>
-    <div class="card"><div class="ico" style="background:#ffe1e1">🦾</div><div><span class="for">VLA role</span><h3>Action branch &amp; fine-tuning</h3><p>New action-chunk head; scratch vs frozen vs LoRA (written by hand) vs full: 3% → 81% / 77% / 72%.</p><a class="ev" href="../projects/tiny-vla.html#finetune">Fine-tuning ablation</a></div></div>
-    <div class="card"><div class="ico" style="background:#dcf7ef">🤖</div><div><span class="for">VLA role</span><h3>One model, many robots</h3><p>A 2-joint and a 3-joint arm in one checkpoint with padded, masked actions; three conditioning strategies compared.</p><a class="ev" href="../projects/tiny-vla.html#embodiment">Embodiment study</a></div></div>
-    <div class="card"><div class="ico" style="background:#e8e1ff">🍱</div><div><span class="for">VLA role</span><h3>Training-data composition</h3><p>A data-poor robot goes from 12.5% to 32.5% success when co-trained with the other arm.</p><a class="ev" href="../projects/tiny-vla.html#data">Data-mix study</a></div></div>
-    <div class="card"><div class="ico" style="background:#d9f0ff">🔮</div><div><span class="for">VLA role</span><h3>World models</h3><p>A world-action model for action selection, reported honestly when it hurt (and why), plus rollout drift 0.2° → 53° over 50 steps.</p><a class="ev" href="../projects/tiny-vla.html#wam">Negative result</a><a class="ev" href="../projects/miniarm-lab.html">Rollout drift</a></div></div>
+    <div class="card"><div class="ico" style="background:#fff3c4">🧠</div><div><span class="for">VLA role</span><h3>Pre-train a vision-language backbone</h3><p>Grounding pre-training (“where is the red ball?”) before any action data: held-out error 0.30 cm.</p><a class="ev" href="../projects/tiny-vla.html?from=miko#model">TinyVLA · model</a></div></div>
+    <div class="card"><div class="ico" style="background:#ffe1e1">🦾</div><div><span class="for">VLA role</span><h3>Action branch &amp; fine-tuning</h3><p>New action-chunk head; scratch vs frozen vs LoRA (written by hand) vs full: 3% → 81% / 77% / 72%.</p><a class="ev" href="../projects/tiny-vla.html?from=miko#finetune">Fine-tuning ablation</a></div></div>
+    <div class="card"><div class="ico" style="background:#dcf7ef">🤖</div><div><span class="for">VLA role</span><h3>One model, many robots</h3><p>A 2-joint and a 3-joint arm in one checkpoint with padded, masked actions; three conditioning strategies compared.</p><a class="ev" href="../projects/tiny-vla.html?from=miko#embodiment">Embodiment study</a></div></div>
+    <div class="card"><div class="ico" style="background:#e8e1ff">🍱</div><div><span class="for">VLA role</span><h3>Training-data composition</h3><p>A data-poor robot goes from 12.5% to 32.5% success when co-trained with the other arm.</p><a class="ev" href="../projects/tiny-vla.html?from=miko#data">Data-mix study</a></div></div>
+    <div class="card"><div class="ico" style="background:#d9f0ff">🔮</div><div><span class="for">VLA role</span><h3>World models</h3><p>A world-action model for action selection, reported honestly when it hurt (and why), plus rollout drift 0.2° → 53° over 50 steps.</p><a class="ev" href="../projects/tiny-vla.html?from=miko#wam">Negative result</a><a class="ev" href="../projects/miniarm-lab.html?from=miko">Rollout drift</a></div></div>
     <div class="card"><div class="ico" style="background:#fff3c4">📒</div><div><span class="for">Both roles</span><h3>Experiment management</h3><p>Every run logs config, seed, data hash and commit; one command regenerates every number.</p><a class="ev" href="https://github.com/Prernaa-15/tiny-vla/blob/main/runs/index.csv" target="_blank" rel="noopener">runs/index.csv</a></div></div>
-    <div class="card"><div class="ico" style="background:#ffe1e1">📐</div><div><span class="for">Robotics role</span><h3>Units, frames &amp; time</h3><p>One SI schema and a source registry; validators caught a flipped joint sign (40/40 episodes rejected) and my own 2 ms logging bug.</p><a class="ev" href="../notes/units-frames-time.html">Read the note</a></div></div>
-    <div class="card"><div class="ico" style="background:#dcf7ef">🌉</div><div><span class="for">Robotics role</span><h3>Simulation vs the real robot</h3><p>System identification recovers hidden physics to ~1%; real-arm success goes from 25% to 100%. Try it yourself below.</p><a class="ev" href="#play">Play the demo</a><a class="ev" href="../projects/miniarm-lab.html">MiniArm-Lab</a></div></div>
-    <div class="card"><div class="ico" style="background:#e8e1ff">🎲</div><div><span class="for">Robotics role</span><h3>Reading small results</h3><p>Wilson intervals, paired tests and sample sizes: is 9/10 really better than 7/10? (Not yet!)</p><a class="ev" href="#calc">Try the calculator</a><a class="ev" href="../notes/small-results.html">Read the note</a></div></div>
+    <div class="card"><div class="ico" style="background:#ffe1e1">📐</div><div><span class="for">Robotics role</span><h3>Units, frames &amp; time</h3><p>One SI schema and a source registry; validators caught a flipped joint sign (40/40 episodes rejected) and my own 2 ms logging bug.</p><a class="ev" href="../notes/units-frames-time.html?from=miko">Read the note</a></div></div>
+    <div class="card"><div class="ico" style="background:#dcf7ef">🌉</div><div><span class="for">Robotics role</span><h3>Simulation vs the real robot</h3><p>System identification recovers hidden physics to ~1%; real-arm success goes from 25% to 100%. Try it yourself below.</p><a class="ev" href="#play">Play the demo</a><a class="ev" href="../projects/miniarm-lab.html?from=miko">MiniArm-Lab</a></div></div>
+    <div class="card"><div class="ico" style="background:#e8e1ff">🎲</div><div><span class="for">Robotics role</span><h3>Reading small results</h3><p>Wilson intervals, paired tests and sample sizes: is 9/10 really better than 7/10? (Not yet!)</p><a class="ev" href="#calc">Try the calculator</a><a class="ev" href="../notes/small-results.html?from=miko">Read the note</a></div></div>
     <div class="card"><div class="ico" style="background:#d9f0ff">🔌</div><div><span class="for">Bonus</span><h3>I speak hardware</h3><p>Low-power chip design, a neural-interface decoder, custom PCBs and PID loops: useful when the model has to run on a small robot.</p><a class="ev" href="../index.html">Main portfolio</a></div></div>
   </div>
 </div></section>
@@ -181,7 +181,7 @@ footer a{color:var(--ink)}
         <li>Co-training rescues the data-poor arm: <b>12.5% → 32.5%</b></li>
         <li>World-model selection <b>hurt</b>, and I explain why</li>
       </ul>
-      <div class="links"><a class="btn hot" href="https://github.com/Prernaa-15/tiny-vla" target="_blank" rel="noopener">Code ↗</a><a class="btn cool" href="../projects/tiny-vla.html">Write-up</a></div>
+      <div class="links"><a class="btn hot" href="https://github.com/Prernaa-15/tiny-vla" target="_blank" rel="noopener">Code ↗</a><a class="btn cool" href="../projects/tiny-vla.html?from=miko">Write-up</a></div>
     </div>
     <div class="card proj">
       <img src="../assets/img/miniarm/benchmark.png" alt="MiniArm-Lab benchmark of four policies in simulation and on the real arm" loading="lazy">
@@ -192,7 +192,7 @@ footer a{color:var(--ink)}
         <li>System ID: joint RMSE <b>25.2° → 0.08°</b></li>
         <li>Real-arm success <b>25% → 100%</b> (75 paired wins, 0 losses)</li>
       </ul>
-      <div class="links"><a class="btn hot" href="https://github.com/Prernaa-15/miniarm-lab" target="_blank" rel="noopener">Code ↗</a><a class="btn cool" href="../projects/miniarm-lab.html">Write-up</a></div>
+      <div class="links"><a class="btn hot" href="https://github.com/Prernaa-15/miniarm-lab" target="_blank" rel="noopener">Code ↗</a><a class="btn cool" href="../projects/miniarm-lab.html?from=miko">Write-up</a></div>
     </div>
   </div>
 </div></section>
@@ -245,8 +245,8 @@ footer a{color:var(--ink)}
   <div class="kick">Short reads</div>
   <h2>Two notes I wrote for this</h2>
   <div class="notes">
-    <a href="../notes/units-frames-time.html"><div class="card"><h3>Units, frames and time</h3><p>The bugs that hide in robot data, including one of mine, and the validators that catch them.</p></div></a>
-    <a href="../notes/small-results.html"><div class="card"><h3>Reading a small result</h3><p>Intervals, paired tests and how many trials you actually need before you believe a win.</p></div></a>
+    <a href="../notes/units-frames-time.html?from=miko"><div class="card"><h3>Units, frames and time</h3><p>The bugs that hide in robot data, including one of mine, and the validators that catch them.</p></div></a>
+    <a href="../notes/small-results.html?from=miko"><div class="card"><h3>Reading a small result</h3><p>Intervals, paired tests and how many trials you actually need before you believe a win.</p></div></a>
   </div>
 </div></section>
 
@@ -262,7 +262,7 @@ footer a{color:var(--ink)}
   </div>
 </div></section>
 
-<footer><div class="wrap">An unofficial page made by Prerna Khobragade for the Miko hiring team. Miko is a trademark of its owner; this page is not affiliated with or endorsed by Miko. Volt, the robot here, is an original character drawn in code, and its sounds are synthesized in your browser.</div></footer>
+<footer><div class="wrap">An unofficial page made by Prerna Khobragade for the Miko hiring team. Miko is a trademark of its owner; this page is not affiliated with or endorsed by Miko. Volt, the robot here, is an original character drawn in code, and its sounds are also synthesized in code.</div></footer>
 
 <script src="../assets/js/volt.js"></script>
 <script src="miko.js"></script>

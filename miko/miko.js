@@ -1,6 +1,7 @@
 // Interactions for the Miko page: Volt reactions, a 2-link arm demo with a
 // model-mismatch + system-ID story, a small-results calculator and a debug checklist.
 (() => {
+  localStorage.setItem("miko", "1");   // main-site pages then show the Volt button back here
   // ---------- sound toggle ----------
   const sound = document.getElementById("sound");
   const setSound = (on) => { Volt.muted = !on; sound.setAttribute("aria-pressed", on); sound.textContent = on ? "🔊 Sound on" : "🔇 Sound off"; };
