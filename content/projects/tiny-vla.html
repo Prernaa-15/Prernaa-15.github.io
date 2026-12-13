@@ -27,7 +27,7 @@
 
 <h2 id="finetune">How to adapt the backbone</h2>
 <figure><img src="../assets/img/tinyvla/ablation_finetune.png" alt="Success for scratch, frozen, LoRA and full fine-tuning on both arms" loading="lazy"><figcaption>Same data, same 1,500 steps, 2 seeds each, 40 fixed evaluation scenes per arm.</figcaption></figure>
-<p>Pre-training is what makes the policy work: from scratch, the model never learns to ground the instruction within the budget. With only 12k frames of action data, <b>freezing the backbone (85% / 76%) or LoRA (80% / 74%) beats full fine-tuning (75% / 69%)</b>. Updating everything slowly erodes the grounding, and full fine-tuning also transfers worse to phrasings never seen in training (64% / 53%).</p>
+<p>Pre-training is what makes the policy work: from scratch, the model never learns to ground the instruction within the budget. With only 12k frames of action data, <b>freezing the backbone (85% / 76%) or LoRA (80% / 74%) beats full fine-tuning (75% / 69%)</b>. Updating everything slowly erodes the grounding. On phrasings never seen in training, the full fine-tune reaches 64% / 53%.</p>
 
 <h2 id="embodiment">One model, two action spaces</h2>
 <figure><img src="../assets/img/tinyvla/ablation_conditioning.png" alt="Success for three embodiment conditioning strategies" loading="lazy"></figure>
