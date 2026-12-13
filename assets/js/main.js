@@ -58,7 +58,7 @@
     addEventListener("pointermove", (e) => (mouse = e.clientX / innerWidth), { passive: true });
 
     const grid = () => {
-      ctx.strokeStyle = "rgba(120,150,180,.12)"; ctx.lineWidth = 1;
+      ctx.strokeStyle = "rgba(31,60,110,.09)"; ctx.lineWidth = 1;
       for (let i = 1; i < 10; i++) { const x = (W * i) / 10; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
       for (let j = 1; j < 4; j++) { const y = (H * j) / 4; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
     };
@@ -66,7 +66,7 @@
       ctx.clearRect(0, 0, W, H); grid();
       const period = 220, duty = 0.25 + 0.5 * mouse;           // the mouse sets the PWM duty cycle
       // CH2: PWM
-      ctx.strokeStyle = "rgba(86,200,216,.75)"; ctx.lineWidth = 1.3; ctx.beginPath();
+      ctx.strokeStyle = "rgba(15,159,143,.8)"; ctx.lineWidth = 1.3; ctx.beginPath();
       for (let x = 0; x <= W; x++) {
         const ph = (((x + t * 0.05) % period) + period) % period / period;
         const y = H * (ph < duty ? 0.72 : 0.9);
@@ -74,7 +74,7 @@
       }
       ctx.stroke();
       // CH1: underdamped second-order response to each PWM edge (zeta ~ 0.25)
-      ctx.strokeStyle = "#f2b544"; ctx.lineWidth = 1.6; ctx.shadowColor = "rgba(242,181,68,.6)"; ctx.shadowBlur = 6; ctx.beginPath();
+      ctx.strokeStyle = "#1f5eff"; ctx.lineWidth = 1.8; ctx.shadowColor = "rgba(31,94,255,.35)"; ctx.shadowBlur = 4; ctx.beginPath();
       for (let x = 0; x <= W; x++) {
         const pos = x + t * 0.05, ph = ((pos % period) + period) % period, on = ph < duty * period;
         const tau = (on ? ph : ph - duty * period) / 26;

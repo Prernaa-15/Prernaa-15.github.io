@@ -19,18 +19,26 @@ DOMAINS = [  # key, label
 ]
 
 PROJECTS = [
-    dict(title="TinyVLA", year="2026", at="Personal research", featured=True,
-         domains=["robotics", "aiml"], built=["PyTorch", "MuJoCo", "LoRA", "Transformers"],
-         repo=f"{GH}/tiny-vla", writeup="projects/tiny-vla.html", thumb="assets/img/tinyvla/scenes.png",
-         desc="A vision-language-action model that drives a 2-joint and a 3-joint arm from camera images and "
-              "instructions. Pre-training lifts success from 3% to 81%; co-training on the other arm doubles a "
-              "data-poor robot's success; a world-model action selector is reported as a negative result."),
-    dict(title="MiniArm-Lab", year="2026", at="Personal research", featured=True,
-         domains=["robotics", "aiml"], built=["Python", "MuJoCo", "SciPy", "PyTorch"],
-         repo=f"{GH}/miniarm-lab", writeup="projects/miniarm-lab.html", thumb="assets/img/miniarm/benchmark.png",
-         desc="Why does a controller that is perfect in simulation stop centimetres short on the real arm? "
-              "A validated multi-source dataset, multiple-shooting system identification and a fixed-seed "
-              "benchmark take real-arm success from 25% to 100%."),
+    dict(title="Post-quantum security engine for implantable chips", year="2025–26", at="IIT Bombay · Dual Degree Project",
+         featured=True, domains=["vlsi", "hardware"], built=["CRYSTALS-Kyber", "RTL", "NTT", "Karatsuba"],
+         writeup="projects/kyber-ntt.html", private=True, icon="ntt",
+         desc="Kyber (ML-KEM) hardware sized for an implant: a 256-point NTT built by reusing one 8-point core "
+              "across 32 transforms, with butterfly pipelining and area, power and latency profiling."),
+    dict(title="Onset detection for a miniature brain–machine interface", year="2025", at="IIT Bombay · EE 451 research",
+         featured=True, domains=["aiml", "hardware"], built=["Python", "NumPy", "Neural signals"],
+         writeup="projects/mibmi.html", private=True, icon="spike",
+         desc="The module that wakes a hardware neural decoder at the right moment: 32 informative channels per "
+              "class, dual-threshold onset checks on magnitude and slope, onset and peak timers for an idle mode."),
+    dict(title="Real-time inverter monitoring platform", year="2025", at="Selec Controls · internship",
+         featured=True, domains=["software", "product"], built=["React", "Node.js", "MongoDB", "Tailwind"],
+         writeup="projects/selec.html", private=True, icon="dash",
+         desc="Live energy readings from inverters across customer sites on one dashboard, with automated "
+              "15-minute refresh, CSV export and defect flagging, replacing manual logging."),
+    dict(title="Portable air-quality monitor", year="2025", at="IIT Bombay · EE 344, team of 4",
+         featured=True, domains=["hardware"], built=["Raspberry Pi Pico W", "KiCad", "MicroPython", "3D printing"],
+         writeup="projects/aqi-monitor.html", icon="pcb",
+         desc="PM2.5, temperature, humidity and VOC sensing on a custom PCB in a 3D-printed enclosure, streaming "
+              "live AQI to a web dashboard with WHO-guideline health alerts."),
     dict(title="Nifty-50 move predictor", year="2026", at="Quant take-home, extended", featured=True,
          domains=["finance", "aiml"], built=["Python", "scikit-learn", "NumPy"],
          repo=f"{GH}/nifty-move-predictor", thumb="assets/img/nifty/regime.png",
@@ -43,26 +51,6 @@ PROJECTS = [
          desc="A clinic queue with a live waiting-room display, voice calls and a learned wait-time model: "
               "recency-weighted Bayesian estimates of consultation time give each patient an expected wait "
               "with an 80% range. Error 9 min, against 21–28 min for simple rules."),
-    dict(title="Post-quantum security engine for implantable chips", year="2025–26", at="IIT Bombay · Dual Degree Project",
-         featured=True, domains=["vlsi", "hardware"], built=["CRYSTALS-Kyber", "RTL", "NTT", "Karatsuba"],
-         writeup="projects/kyber-ntt.html", private=True, icon="ntt",
-         desc="Kyber (ML-KEM) hardware sized for an implant: a 256-point NTT built by reusing one 8-point core "
-              "across 32 transforms, with butterfly pipelining and area, power and latency profiling."),
-    dict(title="Onset detection for a miniature brain–machine interface", year="2025", at="IIT Bombay · EE 451 research",
-         featured=True, domains=["aiml", "hardware"], built=["Python", "NumPy", "Neural signals"],
-         writeup="projects/mibmi.html", private=True, icon="spike",
-         desc="The module that wakes a hardware neural decoder at the right moment: 32 informative channels per "
-              "class, dual-threshold onset checks on magnitude and slope, onset and peak timers for an idle mode."),
-    dict(title="Portable air-quality monitor", year="2025", at="IIT Bombay · EE 344, team of 4",
-         featured=True, domains=["hardware"], built=["Raspberry Pi Pico W", "KiCad", "MicroPython", "3D printing"],
-         writeup="projects/aqi-monitor.html", icon="pcb",
-         desc="PM2.5, temperature, humidity and VOC sensing on a custom PCB in a 3D-printed enclosure, streaming "
-              "live AQI to a web dashboard with WHO-guideline health alerts."),
-    dict(title="Real-time inverter monitoring platform", year="2025", at="Selec Controls · internship",
-         featured=True, domains=["software", "product"], built=["React", "Node.js", "MongoDB", "Tailwind"],
-         writeup="projects/selec.html", private=True, icon="dash",
-         desc="Live energy readings from inverters across customer sites on one dashboard, with automated "
-              "15-minute refresh, CSV export and defect flagging, replacing manual logging."),
     # archive only
     dict(title="Standard cell library design and characterisation", year="2024", at="IIT Bombay · EE 671, team of 3",
          domains=["vlsi"], built=["NGSpice", "Magic", "Liberty", "LEF"],
@@ -82,20 +70,20 @@ PROJECTS = [
 ]
 
 EXPERIENCE = [
-    dict(when="2026 — now", title="Teaching Assistant", org="MS 101 Makerspace, IIT Bombay",
-         text="Weekly labs on circuits and instruments (AFG, DSO, Keithley) for 16 first-year students; mentor a "
-              "capstone team building a robotic arm from circuit design to hardware integration.",
-         chips=["Instrumentation", "Mentoring", "Robotics"]),
-    dict(when="2025 — now", title="Dual Degree Project", org="Prof. Laxmeesha Somappa, IIT Bombay",
+    dict(when="2025 — now", title="Dual Degree Project: post-quantum security engine", org="Prof. Laxmeesha Somappa, IIT Bombay",
          href="projects/kyber-ntt.html",
          text="A post-quantum (CRYSTALS-Kyber) security engine for implantable chips: NTT architecture, core reuse, "
               "butterfly pipelining and area, power and latency trade-offs.",
          chips=["Hardware security", "RTL", "Low power"]),
-    dict(when="Jul — Nov 2025", title="Research: miniature brain–machine interface", org="Prof. Laxmeesha Somappa, IIT Bombay",
+    dict(when="Jul — Nov 2025", title="Supervised Research Exposition: miniature brain–machine interface", org="Prof. Laxmeesha Somappa, IIT Bombay",
          href="projects/mibmi.html",
          text="Onset-detection module for a hardware-efficient neural decoder, with temporal alignment and a "
               "power-saving idle mode.",
          chips=["Neural signals", "Python", "Hardware-aware ML"]),
+    dict(when="2026 — now", title="Teaching Assistant", org="MS 101 Makerspace, IIT Bombay",
+         text="Weekly labs on circuits and instruments (AFG, DSO, Keithley) for 16 first-year students; mentor a "
+              "capstone team building a robotic arm from circuit design to hardware integration.",
+         chips=["Instrumentation", "Mentoring", "Robotics"]),
     dict(when="May — Jul 2026", title="Mentor, Summer of Science", org="Maths & Physics Club, IIT Bombay",
          text="Mentored 8–10 students through three-statement models, DCF, WACC, NPV/IRR and Monte Carlo; guided "
               "quantitative portfolio management (CAPM, beta, VaR, Sharpe and Treynor ratios).",
@@ -154,12 +142,7 @@ SKILLS = [
     ("Finance & analytics", "Excel, Power BI, three-statement and DCF models, portfolio risk metrics"),
 ]
 
-NOTES = [
-    ("Dec 2026", "notes/units-frames-time.html", "Units, frames and time",
-     "The bugs that hide in robot data, and the validators that catch them."),
-    ("Dec 2026", "notes/small-results.html", "Reading a small result: 9/10 vs 7/10",
-     "Intervals, paired tests and how many trials you actually need."),
-]
+NOTES = []  # robotics notes live on the /miko/ page
 
 # ------------------------------------------------------------------------------------------- icons
 I = {
@@ -180,20 +163,20 @@ I = {
 
 # Line-art thumbnails for projects without a figure (amber on dark, in the spirit of a datasheet diagram)
 THUMBS = {
-    "ntt": '<svg viewBox="0 0 160 100" fill="none" stroke="#f2b544" stroke-width="1.4"><g opacity=".9">'
-           + "".join(f'<circle cx="{x}" cy="{y}" r="2.2" fill="#f2b544"/>' for x in (20, 60, 100, 140) for y in (15, 38, 62, 85))
+    "ntt": '<svg viewBox="0 0 160 100" fill="none" stroke="#1f5eff" stroke-width="1.4"><g opacity=".9">'
+           + "".join(f'<circle cx="{x}" cy="{y}" r="2.2" fill="#1f5eff"/>' for x in (20, 60, 100, 140) for y in (15, 38, 62, 85))
            + '<path d="M20 15 60 38M20 38 60 15M20 62 60 85M20 85 60 62M60 15 100 62M60 62 100 15M60 38 100 85M60 85 100 38M100 15 140 15M100 38 140 38M100 62 140 62M100 85 140 85" stroke-opacity=".75"/></g>'
-           + '<text x="80" y="98" fill="#6f7f8f" font-family="monospace" font-size="7" text-anchor="middle" stroke="none">NTT butterfly</text></svg>',
-    "spike": '<svg viewBox="0 0 160 100" fill="none" stroke-width="1.4"><path d="M8 60h28l4-4 4 4h10l3-30 4 52 3-22h12l3-26 4 44 3-18h10l2-6 3 6h50" stroke="#f2b544"/>'
-             '<path d="M57 14v74" stroke="#56c8d8" stroke-dasharray="3 3"/><text x="60" y="20" fill="#56c8d8" font-family="monospace" font-size="7" stroke="none">onset</text></svg>',
-    "pcb": '<svg viewBox="0 0 160 100" fill="none" stroke="#f2b544" stroke-width="1.4"><rect x="18" y="12" width="124" height="76" rx="6" stroke-opacity=".6"/>'
+           + '<text x="80" y="98" fill="#6b7788" font-family="monospace" font-size="7" text-anchor="middle" stroke="none">NTT butterfly</text></svg>',
+    "spike": '<svg viewBox="0 0 160 100" fill="none" stroke-width="1.4"><path d="M8 60h28l4-4 4 4h10l3-30 4 52 3-22h12l3-26 4 44 3-18h10l2-6 3 6h50" stroke="#1f5eff"/>'
+             '<path d="M57 14v74" stroke="#0f9f8f" stroke-dasharray="3 3"/><text x="60" y="20" fill="#0f9f8f" font-family="monospace" font-size="7" stroke="none">onset</text></svg>',
+    "pcb": '<svg viewBox="0 0 160 100" fill="none" stroke="#1f5eff" stroke-width="1.4"><rect x="18" y="12" width="124" height="76" rx="6" stroke-opacity=".6"/>'
            '<rect x="56" y="34" width="40" height="30" rx="2"/><path d="M96 42h22v-16h14M96 56h28v18M56 44H32V24M56 54H38v20h-8" stroke-opacity=".85"/>'
            '<circle cx="132" cy="26" r="3"/><circle cx="124" cy="74" r="3"/><circle cx="32" cy="24" r="3"/><circle cx="30" cy="74" r="3"/>'
-           '<text x="76" y="52" fill="#6f7f8f" font-family="monospace" font-size="7" text-anchor="middle" stroke="none">RP2040</text></svg>',
-    "dash": '<svg viewBox="0 0 160 100" fill="none" stroke-width="1.4"><rect x="14" y="12" width="132" height="76" rx="6" stroke="#263342"/>'
-            '<path d="M24 70 44 58l14 6 16-20 14 10 16-18 14 8 14-12" stroke="#f2b544"/>'
-            '<path d="M24 76h112" stroke="#263342"/><circle cx="130" cy="24" r="3" fill="#ef4444" stroke="none"/>'
-            '<text x="24" y="26" fill="#6f7f8f" font-family="monospace" font-size="7" stroke="none">site 07 · kWh</text></svg>',
+           '<text x="76" y="52" fill="#6b7788" font-family="monospace" font-size="7" text-anchor="middle" stroke="none">RP2040</text></svg>',
+    "dash": '<svg viewBox="0 0 160 100" fill="none" stroke-width="1.4"><rect x="14" y="12" width="132" height="76" rx="6" stroke="#c5d3e6"/>'
+            '<path d="M24 70 44 58l14 6 16-20 14 10 16-18 14 8 14-12" stroke="#1f5eff"/>'
+            '<path d="M24 76h112" stroke="#c5d3e6"/><circle cx="130" cy="24" r="3" fill="#ef4444" stroke="none"/>'
+            '<text x="24" y="26" fill="#6b7788" font-family="monospace" font-size="7" stroke="none">site 07 · kWh</text></svg>',
 }
 
 esc = html.escape

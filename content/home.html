@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prerna Khobragade · Electrical Engineer</title>
-<meta name="description" content="Prerna Khobragade, electrical engineer at IIT Bombay (B.Tech + M.Tech, Integrated Circuits and Systems). Projects in robotics, machine learning, VLSI, embedded hardware, software and finance.">
+<meta name="description" content="Prerna Khobragade, electrical engineer at IIT Bombay (B.Tech + M.Tech, Integrated Circuits and Systems). Projects in VLSI and hardware security, neural interfaces, embedded systems, data, software and finance.">
 <meta property="og:title" content="Prerna Khobragade · Electrical Engineer">
-<meta property="og:description" content="Chips, circuits, robots and the models that run on them. Projects, coursework and writing.">
+<meta property="og:description" content="Hardware security, low-power neural interfaces, embedded systems, data and software. Projects and coursework.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0b0f14">
+<meta name="theme-color" content="#f6f8fb">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -23,7 +23,7 @@
     <div>
       <h1>Prerna Khobragade</h1>
       <p class="role">Electrical Engineer <span>·</span> IIT Bombay</p>
-      <p class="lede">B.Tech + M.Tech in Integrated Circuits &amp; Systems. I build across the stack, from chips and circuits to robots and the models that run on them.</p>
+      <p class="lede">B.Tech + M.Tech in Integrated Circuits &amp; Systems. I design hardware that is secure, efficient and measurable, and the data and software systems around it.</p>
       <div class="status"><i></i>Graduating 2027 · open to full-time roles</div>
 
       <nav aria-label="Sections">
@@ -34,8 +34,7 @@
           <li><a href="#archive">Archive</a></li>
           <li><a href="#coursework">Coursework</a></li>
           <li><a href="#skills">Skills</a></li>
-          <li><a href="#writing">Writing</a></li>
-        </ul>
+                  </ul>
       </nav>
 
       <figure class="scope" aria-hidden="true">
@@ -54,9 +53,9 @@
   <main class="content" id="content">
     <section id="about" aria-label="About">
       <div class="sec-head"><span class="idx">01</span><h2>About</h2></div>
-      <p>I’m a final-year dual-degree student in <b>Electrical Engineering at IIT Bombay</b>, specialising in integrated circuits and systems. My work spans the whole stack. At the bottom are transistor-level layouts and post-quantum cryptography hardware for implantable chips. In the middle are sensors, custom PCBs and control loops. On top are learning systems: robot policies, vision-language-action models and forecasting models for markets and operations.</p>
-      <p>What ties it together is measurement. I like problems where a number has to survive contact with real hardware or real data, and I build the checks that make results trustworthy: calibration, held-out tests and honest reporting when an idea doesn’t work.</p>
-      <p>Outside the lab I teach in the <b>MS 101 Makerspace</b>, mentor students in financial modelling and portfolio theory, and have designed, built and flown a remote-controlled aircraft.</p>
+      <p>I’m a final-year dual-degree student in <b>Electrical Engineering at IIT Bombay</b>, specialising in integrated circuits and systems. My dual degree project is a <a href="projects/kyber-ntt.html">post-quantum security engine for implantable chips</a>, where every gate of area and microwatt of power counts. Before that I designed the <a href="projects/mibmi.html">onset-detection module</a> for a hardware-efficient brain–machine interface decoder.</p>
+      <p>Around the chip work I’ve built embedded and data systems: a custom-PCB air-quality monitor, a real-time inverter monitoring platform at <b>Selec Controls</b>, and statistical models for markets and clinic operations. I care about results that hold up to measurement: characterised cells, validated data and held-out tests.</p>
+      <p>I teach in the <b>MS 101 Makerspace</b> and mentor students in financial modelling and portfolio theory.</p>
       <div class="stats reveal">
         <div><b>SAIL PM’s Trophy</b><span>scholarship for academic performance</span></div>
         <div><b>NCFM · 82%</b><span>NSE financial modelling certification</span></div>
@@ -104,10 +103,6 @@
       <dl class="skills reveal">{{SKILLS}}</dl>
     </section>
 
-    <section id="writing" aria-label="Writing">
-      <div class="sec-head"><span class="idx">07</span><h2>Writing</h2></div>
-      <ul class="posts">{{NOTES}}</ul>
-    </section>
 
     <footer class="foot">
       <p>Designed and hand-coded in plain HTML, CSS and JavaScript; the oscilloscope above is a canvas. The layout follows the pattern of the most-starred developer portfolios (after <a href="https://github.com/bchiang7/v4" target="_blank" rel="noopener">Brittany Chiang</a>). Hosted on GitHub Pages. © <span data-year></span> Prerna Khobragade.</p>
@@ -115,5 +110,7 @@
   </main>
 </div>
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/volt.js" defer></script>
+<script src="assets/js/miko-popup.js" defer></script>
 </body>
 </html>
