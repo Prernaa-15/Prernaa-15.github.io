@@ -141,6 +141,8 @@ main { display: block; }
 .prose .shots figure { margin: 0; }
 .prose .shots img { width: 100%; height: auto; border-radius: 10px; }
 .prose .shots figcaption { font-size: 13.5px; }
+.prose .shots.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.prose .shots.three img { aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; }
 @media (max-width: 720px) { .prose .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 @media print {

@@ -45,7 +45,7 @@ PROJECTS = [
               "and a 13-screen React app that auto-generates compliance paperwork."),
     dict(title="Portable air-quality monitor", year="2025", at="IIT Bombay · EE 344, team of 4",
          featured=True, domains=["hardware"], built=["Raspberry Pi Pico W", "KiCad", "MicroPython", "3D printing"],
-         writeup="projects/aqi-monitor.html", icon="pcb",
+         writeup="projects/aqi-monitor.html", thumb="assets/img/aqi/thumb.jpg",
          desc="PM2.5, temperature, humidity and VOC sensing on a custom PCB in a 3D-printed enclosure, streaming "
               "live AQI to a web dashboard with WHO-guideline health alerts."),
     dict(title="Nifty-50 move predictor", year="2026", at="Quant take-home, extended", featured=True,
