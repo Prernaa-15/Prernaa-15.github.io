@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onset detection for a miniature brain–machine interface · Prerna Khobragade</title>
+<meta name="description" content="Onset-detection module for a hardware-efficient neural decoder: 32 informative channels per class, dual-threshold onset validation, onset and peak timers, idle mode.">
+<meta property="og:title" content="Onset detection for a miniature brain–machine interface">
+<meta property="og:description" content="Onset-detection module for a hardware-efficient neural decoder: 32 informative channels per class, dual-threshold onset validation, onset and peak timers, idle mode.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="mark">PK</span>Prerna Khobragade</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <ul id="menu"><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#research">Research</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#notes">Notes</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+</div></nav>
+<main id="main">
+<header class="article-head"><div class="wrap">
+  <div class="kicker">Supervised Research Exposition · EE 451 · Prof. Laxmeesha Somappa · Jul–Nov 2025</div>
+  <h1>Onset detection for a miniature <em>brain–machine interface</em></h1>
+  <p class="sub">A neural decoder doesn’t need to run all the time. It needs to wake up at the right moment. I designed the module that decides when.</p>
+  <dl class="meta"><div><dt>Role</dt><dd>Onset-detection module</dd></div><div><dt>Data</dt><dd>Intracortical recordings</dd></div><div><dt>Tools</dt><dd>Python, NumPy</dd></div><div><dt>Code</dt><dd>Private (lab project)</dd></div></dl>
+</div></header>
+<div class="wrap article">
+  <nav class="toc" aria-label="On this page"><a href="#context">Context</a><a href="#built">What I built</a><a href="#evaluation">How I knew it was working</a><a href="#link">Why it matters for robotics</a></nav>
+  <div class="prose">
+<h2 id="context">Context</h2>
+<p>A miniature brain–machine interface decodes intended movements, such as handwriting, from multichannel neural recordings. To fit on an implantable chip, the decoder must be hardware-efficient. The biggest saving is to keep it idle until the user actually starts to act.</p>
+
+<h2 id="built">What I built</h2>
+<ul>
+  <li><b>Channel selection per class.</b> The module monitors 32 informative channels for each class instead of every electrode, which cuts the work per time step.</li>
+  <li><b>Mean class activity as the signal.</b> Activity is averaged over a class’s informative channels, which smooths single-channel noise.</li>
+  <li><b>Dual-threshold onset validation.</b> An onset counts only when both the signal’s magnitude and its slope cross their thresholds. A noise spike can be large but brief, and a slow drift can be steep but small. Requiring both rejects each case.</li>
+  <li><b>Temporal alignment with onset and peak timers.</b> Timers mark the onset and the peak, so the decoder sees windows aligned to the movement. Between events the decoder can drop into a power-saving idle mode.</li>
+</ul>
+
+<h2 id="evaluation">How I knew it was working</h2>
+<p>Detected onsets were compared against the trial structure of the recordings. False triggers on rest periods and missed or late onsets were the two failure modes to trade off when setting the thresholds.</p>
+
+<h2 id="link">Why it matters for robotics</h2>
+<p>This is the same problem as segmenting robot episodes: noisy multichannel time series, sensors at different rates, and the need to say exactly when something starts. Timestamps and alignment decide whether downstream learning works.</p>
+<div class="callout"><b>Code</b>Lab project, so the code isn’t public. I’m happy to walk through the method and plots in an interview.</div>
+  </div>
+</div>
+<div class="wrap next"><a href="../index.html">← Home</a><a href="kyber-ntt.html">Post-quantum security engine →</a></div>
+</main>
+<footer><div class="wrap"><span>© <span data-year></span> Prerna Khobragade · Mumbai</span><a href="mailto:prernakhobragade52@gmail.com">prernakhobragade52@gmail.com</a></div></footer>
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>

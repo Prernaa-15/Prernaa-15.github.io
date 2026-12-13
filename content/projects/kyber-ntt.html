@@ -1,0 +1,25 @@
+<!--meta
+{"title": "Post-quantum security engine for implantable chips", "kicker": "Dual Degree Project · EE 593 · Prof. Laxmeesha Somappa · ongoing",
+ "h1": "A post-quantum security engine for <em>implantable</em> chips",
+ "sub": "Implants talk wirelessly for years. Their encryption has to survive future quantum computers while fitting into a tiny area and power budget.",
+ "description": "CRYSTALS-Kyber hardware for implantable chips: a 256-point NTT built from one reused 8-point core, with area, power and latency trade-offs.",
+ "meta": [["Role", "Architecture and RTL for the NTT datapath"], ["Algorithm", "CRYSTALS-Kyber (ML-KEM)"], ["Focus", "Area, power, latency"], ["Code", "Private (lab project)"]],
+ "next": ["mibmi.html", "Brain–machine interface onset detection"]}
+-->
+<h2 id="problem">The problem</h2>
+<p>An implant such as a neural interface or a cardiac device has to authenticate and encrypt its radio link for a lifetime measured in years. Classical public-key schemes like RSA and ECC can be broken by a large quantum computer. CRYSTALS-Kyber, standardised by NIST as ML-KEM, is a lattice-based replacement. But a direct hardware implementation is too large and too power-hungry for a chip that runs from a tiny battery or harvested energy.</p>
+
+<h2 id="ntt">Why the NTT dominates</h2>
+<p>Kyber works with polynomials of 256 coefficients modulo q = 3329. Multiplying two of them naively takes 256² coefficient products. The number-theoretic transform (an FFT over integers mod q) reduces this to O(n log n) butterflies plus a point-wise product. So the NTT datapath is where the area, the power and most of the latency go.</p>
+
+<h2 id="built">What I’m building</h2>
+<ul>
+  <li><b>A 256-point NTT from one 8-point core.</b> Instead of instantiating a full 256-point butterfly network, the transform is decomposed into 8-point sub-transforms. One 8-point core is reused across 32 transforms, which reduces the effective area of the chip.</li>
+  <li><b>Butterfly pipelining and scheduling.</b> The core is pipelined, and the order in which coefficients and twiddle factors are fetched is scheduled so the core stays busy without extra memory ports.</li>
+  <li><b>Karatsuba in the point-wise products.</b> Kyber’s product step multiplies pairs of degree-1 polynomials. Karatsuba trades one of the four multiplications for additions, and multipliers are the expensive cells.</li>
+  <li><b>Profiling.</b> Each architectural choice is measured for area, power and latency, so the trade-off is a curve rather than a guess.</li>
+</ul>
+
+<h2 id="link">Why it matters for robotics</h2>
+<p>The habits are the same ones a robotics data and evaluation team needs. Pick the metric before the design. Measure every variant the same way. Explain a trade-off with numbers. Reusing one small core many times on a schedule is also the mindset behind fitting a model onto an embedded robot.</p>
+<div class="callout"><b>Code</b>This is an ongoing lab project, so the RTL isn’t public. I’m happy to walk through the architecture and results in an interview.</div>

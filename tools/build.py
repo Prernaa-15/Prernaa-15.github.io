@@ -1,0 +1,84 @@
+"""Build article pages from content/ fragments.
+
+Each file content/<folder>/<slug>.html starts with a JSON header in an HTML comment:
+
+<!--meta
+{"title": "...", "kicker": "...", "h1": "...", "sub": "...", "description": "...",
+ "meta": [["Role", "..."], ["Tools", "..."]], "next": ["../index.html#work", "Back to work"]}
+-->
+...body HTML with <h2 id="..."> headings (they become the table of contents)...
+
+Run:  python tools/build.py      -> writes projects/<slug>.html and notes/<slug>.html
+"""
+import html
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+TEMPLATE = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} · Prerna Khobragade</title>
+<meta name="description" content="{description}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{description}">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="mark">PK</span>Prerna Khobragade</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <ul id="menu"><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#research">Research</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#notes">Notes</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+</div></nav>
+<main id="main">
+<header class="article-head"><div class="wrap">
+  <div class="kicker">{kicker}</div>
+  <h1>{h1}</h1>
+  <p class="sub">{sub}</p>
+  {meta}
+</div></header>
+<div class="wrap article">
+  <nav class="toc" aria-label="On this page">{toc}</nav>
+  <div class="prose">
+{body}
+  </div>
+</div>
+<div class="wrap next"><a href="../index.html">← Home</a><a href="{next_href}">{next_label} →</a></div>
+</main>
+<footer><div class="wrap"><span>© <span data-year></span> Prerna Khobragade · Mumbai</span><a href="mailto:prernakhobragade52@gmail.com">prernakhobragade52@gmail.com</a></div></footer>
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>
+"""
+
+
+def build_one(src: Path):
+    text = src.read_text(encoding="utf-8")
+    m = re.match(r"\s*<!--meta\s*(\{.*?\})\s*-->", text, re.S)
+    meta = json.loads(m.group(1))
+    body = text[m.end():].strip()
+    toc = "".join(f'<a href="#{i}">{t}</a>' for i, t in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body))
+    dl = ""
+    if meta.get("meta"):
+        dl = '<dl class="meta">' + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in meta["meta"]) + "</dl>"
+    nh, nl = meta.get("next", ["../index.html", "Home"])
+    out = TEMPLATE.format(title=meta["title"], description=html.escape(meta.get("description", meta["sub"])),
+                          kicker=meta["kicker"], h1=meta["h1"], sub=meta["sub"], meta=dl, toc=toc,
+                          body=body, next_href=nh, next_label=nl)
+    dst = ROOT / src.parent.name / (src.stem + ".html")
+    dst.parent.mkdir(exist_ok=True)
+    dst.write_text(out, encoding="utf-8")
+    return dst
+
+
+if __name__ == "__main__":
+    for f in sorted((ROOT / "content").glob("*/*.html")):
+        print("built", build_one(f).relative_to(ROOT))

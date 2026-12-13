@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do these two datasets agree on units, frames and time? · Prerna Khobragade</title>
+<meta name="description" content="Checks for merging robot datasets: forward kinematics against a tracker, velocity against d(angle)/dt, timestamp sanity, and a shared calibration motion.">
+<meta property="og:title" content="Do these two datasets agree on units, frames and time?">
+<meta property="og:description" content="Checks for merging robot datasets: forward kinematics against a tracker, velocity against d(angle)/dt, timestamp sanity, and a shared calibration motion.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="mark">PK</span>Prerna Khobragade</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <ul id="menu"><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#research">Research</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#notes">Notes</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+</div></nav>
+<main id="main">
+<header class="article-head"><div class="wrap">
+  <div class="kicker">Note · Data · December 2026</div>
+  <h1>Do these two datasets agree on <em>units, frames and time</em>?</h1>
+  <p class="sub">Metadata says what a dataset is supposed to contain. Physics says what it actually contains. Here are the checks I run that don’t take the metadata on trust.</p>
+  
+</div></header>
+<div class="wrap article">
+  <nav class="toc" aria-label="On this page"><a href="#bug">A bug I found</a><a href="#checks">The checks</a><a href="#prevent">What stops it happening again</a></nav>
+  <div class="prose">
+<h2 id="bug">A bug I found</h2>
+<p>While building <a href="../projects/miniarm-lab.html">MiniArm-Lab</a>, my first forward-kinematics check failed on my own simulated data. The arm’s tip position disagreed with FK of the joint angles by up to <b>1.4 cm</b>. That was impossible for a perfect simulator, so the bug had to be in my logging.</p>
+<p>It was a timing bug. MuJoCo computes site positions at the <i>start</i> of each physics step, before integrating. After ten physics steps per control step, my joint angles were current but the tip position was 2 ms old. On fast motions, 2 ms is a centimetre. The fix was one line: recompute kinematics after stepping. The check that caught it now runs on every episode that enters the dataset.</p>
+<p>The lesson is that a check comparing two independent measurements of the same quantity catches problems you didn’t know to look for.</p>
+
+<h2 id="checks">The checks</h2>
+<ol>
+  <li><b>Forward kinematics vs the external tracker.</b> Compute the tip position from the logged joint angles and compare it with a camera or motion-capture position. A flipped joint sign, a zero offset, a wrong link length or a different tip frame all show up as a large residual. In MiniArm-Lab, a second lab’s registry entry missed that their joint 2 is measured with the opposite sign. This check rejected <b>40 out of 40</b> of their episodes with a 49 cm residual, until the registry was fixed.</li>
+  <li><b>Velocity vs d(angle)/dt.</b> If angles are in degrees and velocities in radians per second, or the timestamps are in milliseconds, the ratio is off by about 57 or 1000. A tolerance band of 0.5–2× catches these. My first band (0.8–1.25×) also rejected 8 clean episodes where the arm hit its joint limit, so the threshold was set from data, not guessed.</li>
+  <li><b>Timestamps.</b> Strictly increasing (catches logger clock resets), median rate as declared, low jitter. Different sensor rates get resampled onto one clock: states are interpolated and commands are held (zero-order hold), because that is what the robot actually received.</li>
+  <li><b>Ranges and limits.</b> Joint angles beyond 2π mean degrees. Angles outside the joint limits mean an offset or a sign error. Torques above the actuator limit mean a unit or gear-ratio mix-up.</li>
+  <li><b>A shared calibration motion.</b> Before merging data from two robots, record the same short motion on both: home pose, then +10° on each joint, one at a time. Plot them side by side. Sign conventions, zero offsets and axis order become obvious in a minute.</li>
+  <li><b>Gravity as a free reference.</b> At rest, the accelerometer or the holding torque points “down” in each robot’s base frame. If the two datasets disagree, their frames do too.</li>
+</ol>
+
+<h2 id="prevent">What stops it happening again</h2>
+<ul>
+  <li>One standard schema with units in the field names or the manifest, in SI, in the robot base frame.</li>
+  <li>An embodiment and source registry that says how each source differs, applied by code and never by hand.</li>
+  <li>Validators that run on every ingest, with rejected episodes and reasons written to the release manifest.</li>
+  <li>Versioned dataset releases with a content hash, so every model can be traced back to the exact data it saw.</li>
+</ul>
+  </div>
+</div>
+<div class="wrap next"><a href="../index.html">← Home</a><a href="../projects/miniarm-lab.html">MiniArm-Lab →</a></div>
+</main>
+<footer><div class="wrap"><span>© <span data-year></span> Prerna Khobragade · Mumbai</span><a href="mailto:prernakhobragade52@gmail.com">prernakhobragade52@gmail.com</a></div></footer>
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>

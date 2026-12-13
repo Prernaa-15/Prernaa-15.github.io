@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiniArm-Lab: sim-to-real for a 2-link arm · Prerna Khobragade</title>
+<meta name="description" content="MuJoCo 2-link arm under gravity: standard data schema and physics-based validators, multiple-shooting system identification, fixed-seed benchmark with Wilson intervals, and a sim-to-real diagnosis tool.">
+<meta property="og:title" content="MiniArm-Lab: sim-to-real for a 2-link arm">
+<meta property="og:description" content="MuJoCo 2-link arm under gravity: standard data schema and physics-based validators, multiple-shooting system identification, fixed-seed benchmark with Wilson intervals, and a sim-to-real diagnosis tool.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="mark">PK</span>Prerna Khobragade</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <ul id="menu"><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#research">Research</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#notes">Notes</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+</div></nav>
+<main id="main">
+<header class="article-head"><div class="wrap">
+  <div class="kicker">Robotics systems · built December 2026</div>
+  <h1>MiniArm-Lab</h1>
+  <p class="sub">Why does a policy that works in simulation stop a few centimetres short on the real arm? A small, complete stack to find out: simulation, a validated data pipeline, system identification, benchmarking and diagnosis.</p>
+  <dl class="meta"><div><dt>Built by</dt><dd>Prerna Khobragade (solo)</dd></div><div><dt>Tools</dt><dd>Python, MuJoCo, SciPy, PyTorch</dd></div><div><dt>Reproduce</dt><dd><code>python run_all.py</code></dd></div><div><dt>Code</dt><dd><a href="https://github.com/Prernaa-15/miniarm-lab">github.com/Prernaa-15/miniarm-lab</a></dd></div></dl>
+</div></header>
+<div class="wrap article">
+  <nav class="toc" aria-label="On this page"><a href="#question">The question</a><a href="#data">Data pipeline</a><a href="#sysid">System identification</a><a href="#benchmark">Benchmark</a><a href="#diagnosis">Diagnosing “stops short”</a><a href="#learning">Learning and ablation</a><a href="#bugs">What went wrong (and what it taught me)</a><a href="#next">Limits and next steps</a></nav>
+  <div class="prose">
+<div class="bignum">
+  <div><b>25% → 100%</b><span>real-arm success after system ID (100 fixed-seed episodes)</span></div>
+  <div><b>25.2° → 0.08°</b><span>sim-vs-real joint RMSE, nominal vs identified model</span></div>
+  <div><b>40 / 40</b><span>episodes from a wrongly registered source caught by the FK check</span></div>
+</div>
+
+<h2 id="question">The question</h2>
+<p>A controller that’s perfect in simulation is moved to the real arm, and it consistently stops a couple of centimetres short. Is that calibration, dynamics, friction, saturation or the policy? I wanted a setup where I could create each cause on purpose, then build the tools that tell them apart. Those tools are also what a robotics data team needs every day: one data schema, validators, system identification and a benchmark you can trust.</p>
+<p>The arm moves in a vertical plane under gravity, so the controller has to compensate gravity using a model of the arm. The “real” arm is a second MuJoCo model with hidden differences: 30% heavier forearm, motors at 85% of rated gain, more damping, Coulomb friction and encoder noise. A second real arm instead has a 2° zero offset on its joint-1 encoder.</p>
+
+<h2 id="data">Data pipeline</h2>
+<p>Every episode is converted into one schema: SI units, robot base frame, 50 Hz. A second “lab” logs the same arm in degrees, milliseconds and millimetres at 25 Hz, with joint 2 measured with the opposite sign, plus dropouts and a clock reset. A source registry describes those differences and code applies them. Then the validators check the result against physics:</p>
+<table>
+  <tr><th>Check</th><th>What it catches</th></tr>
+  <tr><td>FK(logged joints) vs tracked tip</td><td>joint sign, zero offset, link length, tip frame</td></tr>
+  <tr><td>logged velocity vs d(q)/dt</td><td>deg vs rad, ms vs s</td></tr>
+  <tr><td>timestamps: monotonic, rate, jitter</td><td>clock resets, wrong rate</td></tr>
+  <tr><td>NaN runs, joint range, torque limit</td><td>dropouts, offsets, gear and unit errors</td></tr>
+</table>
+<p>The first registry entry for lab B missed the joint-2 sign flip. The FK check rejected <b>all 40</b> of its episodes with a 49 cm residual. After the fix, 39 passed, and the one with a 20-sample dropout was correctly rejected. The release <code>miniarm_v1.0.0</code> ships with a manifest: schema version, units, frame, SHA-256, quality metrics (FK residual p99, torque saturation, target coverage) and every rejection with its reason.</p>
+
+<h2 id="sysid">System identification</h2>
+<p>A 12-second chirp excitation (0.3–3 Hz on both joints) is run on the real arm. I fit damping, friction, forearm mass and motor gain with <code>scipy.optimize.least_squares</code>. Long open-loop simulations drift apart, so I used <b>multiple shooting</b>: the log is cut into 0.5 s windows, each restarted from the measured state with the logged torques replayed.</p>
+<figure><img src="../assets/img/miniarm/sysid.png" alt="Measured joint angles, nominal simulation and identified simulation during the chirp test" loading="lazy"><figcaption>The nominal sim (dashed) falls away within each window; the identified sim lies on top of the measurement. Recovered: damping 0.119 (true 0.12), friction 0.021 (0.02), mass ×1.299 (1.3), gain 0.850 (0.85).</figcaption></figure>
+
+<h2 id="benchmark">Benchmark</h2>
+<p>Every policy runs on the <b>same 100 start/target pairs</b> in three environments. Success means the tip is within 1 cm at 2 s, reported with 95% Wilson intervals.</p>
+<figure><img src="../assets/img/miniarm/benchmark.png" alt="Success rates of four policies in nominal sim, identified sim and real arm with confidence intervals" loading="lazy"><figcaption>Identified sim and real arm agree. That is the point of system ID: the simulator now predicts the hardware.</figcaption></figure>
+<p>On the real arm, the identified-model controller succeeded on 75 episodes where the nominal one failed, and never the other way round (paired exact test p ≈ 10⁻²³).</p>
+
+<h2 id="diagnosis">Diagnosing “stops short”</h2>
+<p>The diagnosis tool runs the cheapest checks first, because each one rules out a whole family of causes:</p>
+<ol>
+  <li><b>FK vs tracker.</b> Uses existing logs, needs no robot time. A residual means calibration or frame problems, not the policy.</li>
+  <li><b>Did the joints reach the IK solution?</b> If yes but the tip is off, the fault is kinematic.</li>
+  <li><b>Regress the joint shortfall on gravity load and approach direction.</b> Error proportional to load means under-compensated gravity (motor gain or mass). A constant error whose sign follows the approach direction means friction.</li>
+  <li><b>Saturation.</b> If torque is at its limit, the actuator is the bottleneck.</li>
+</ol>
+<figure><img src="../assets/img/miniarm/diagnosis.png" alt="Final tip errors for three scenarios, and joint shortfall plotted against gravity load" loading="lazy"><figcaption>Left: dynamics mismatch (A), encoder offset (B) and A after system ID. Right: in A, the shortfall tracks gravity load with R² = 0.99. In B, FK and tracker disagree by 12 mm while the joints hit their targets. The two faults look similar from the outside and need opposite fixes.</figcaption></figure>
+
+<h2 id="learning">Learning and ablation</h2>
+<p>A behaviour-cloning MLP trained on nominal-sim demos is as good as the expert in simulation and inherits its gap on hardware. Re-collecting demos in the identified simulator closes that gap for the learned policy too: real-arm success goes from 13% to 99%. A data-size ablation (3 seeds each) shows how much data the policy needs:</p>
+<figure><img src="../assets/img/miniarm/ablation.png" alt="Behaviour cloning success against number of training episodes" loading="lazy"><figcaption>23% → 88% → 99% success for 25 → 100 → 300 episodes.</figcaption></figure>
+
+<h2 id="bugs">What went wrong (and what it taught me)</h2>
+<ul>
+  <li><b>Stale tip position.</b> The first FK check failed on my own simulator: up to 1.4 cm. MuJoCo computes site positions at the start of a step, so the logged tip was 2 ms behind the joints. I fixed it with <code>mj_forward</code> after stepping.</li>
+  <li><b>False positives.</b> A tight velocity-consistency band rejected 8 clean episodes in which the arm hit its joint limit. Unit errors give ratios of 57× or 1000×, so I set the band from data to 0.5–2×.</li>
+  <li><b>Resampling artefacts.</b> Interpolating joints and tip separately creates FK error on fast motions, so physics checks run before resampling.</li>
+</ul>
+
+<h2 id="next">Limits and next steps</h2>
+<p>The “real” arm is a simulator with hidden parameters, so the next step is to run the same pipeline on a physical arm, such as the Makerspace capstone arm I mentor. The one-step world model drifts over long horizons (0.2° after one step, about 10° after 25), and multi-step training would fix that. Asset parity with Isaac Sim and a bimanual workspace study are natural extensions.</p>
+  </div>
+</div>
+<div class="wrap next"><a href="../index.html">← Home</a><a href="tiny-vla.html">TinyVLA →</a></div>
+</main>
+<footer><div class="wrap"><span>© <span data-year></span> Prerna Khobragade · Mumbai</span><a href="mailto:prernakhobragade52@gmail.com">prernakhobragade52@gmail.com</a></div></footer>
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>

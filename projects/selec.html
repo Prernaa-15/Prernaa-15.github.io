@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real-time inverter monitoring platform · Selec Controls · Prerna Khobragade</title>
+<meta name="description" content="Full-stack internship at Selec Controls: MongoDB and JSON device feeds, multi-site dashboard, automated 15-minute refresh, CSV export, defect flagging.">
+<meta property="og:title" content="Real-time inverter monitoring platform · Selec Controls">
+<meta property="og:description" content="Full-stack internship at Selec Controls: MongoDB and JSON device feeds, multi-site dashboard, automated 15-minute refresh, CSV export, defect flagging.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="mark">PK</span>Prerna Khobragade</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <ul id="menu"><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#research">Research</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#notes">Notes</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+</div></nav>
+<main id="main">
+<header class="article-head"><div class="wrap">
+  <div class="kicker">Summer internship · Selec Controls Pvt. Ltd., Navi Mumbai · May–Jul 2025</div>
+  <h1>A real-time <em>inverter monitoring</em> platform</h1>
+  <p class="sub">Inverters at many customer sites were logged by hand. I built a web platform that pulls their data on a schedule and shows live energy readings, trends and defects in one place.</p>
+  <dl class="meta"><div><dt>Role</dt><dd>Full-stack web developer</dd></div><div><dt>Stack</dt><dd>React, Tailwind, Node.js, MongoDB</dd></div><div><dt>Data</dt><dd>JSON feeds from field inverters</dd></div><div><dt>Users</dt><dd>Customers and internal teams</dd></div></dl>
+</div></header>
+<div class="wrap article">
+  <nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#built">What I built</a><a href="#hardware">The hardware side</a><a href="#link">Why it matters for robotics</a></nav>
+  <div class="prose">
+<h2 id="problem">The problem</h2>
+<p>Inverters deployed at customer sites reported readings as JSON, but nobody could see the fleet at a glance. Consumption had to be logged manually, and faulty devices were noticed late.</p>
+
+<h2 id="built">What I built</h2>
+<ul>
+  <li><b>Ingestion.</b> Device JSON feeds are stored in MongoDB, with one consistent record shape across sites.</li>
+  <li><b>A multi-site dashboard.</b> It shows live energy readings for every deployment on one screen, with per-site drill-down.</li>
+  <li><b>Automated 15-minute refresh.</b> This removed manual logging and lets teams follow consumption patterns and device performance over time.</li>
+  <li><b>CSV export</b> for analysis outside the platform.</li>
+  <li><b>Defect flagging</b> for devices whose readings fall outside expected behaviour.</li>
+</ul>
+
+<h2 id="hardware">The hardware side</h2>
+<p>I also visited the in-house PCB facility and traced the full hardware lifecycle: schematic and layout design, fabrication, automated testing, and the verification protocols that reject defective boards before final printing.</p>
+
+<h2 id="link">Why it matters for robotics</h2>
+<p>A robotics data pipeline has the same shape: many devices, each logging slightly differently, and a need for one validated schema, scheduled ingestion and dashboards that surface bad data early. This was my first experience owning a pipeline that other people relied on every day.</p>
+  </div>
+</div>
+<div class="wrap next"><a href="../index.html">← Home</a><a href="aqi-monitor.html">Air-quality monitor →</a></div>
+</main>
+<footer><div class="wrap"><span>© <span data-year></span> Prerna Khobragade · Mumbai</span><a href="mailto:prernakhobragade52@gmail.com">prernakhobragade52@gmail.com</a></div></footer>
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>

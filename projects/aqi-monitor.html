@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portable air-quality monitor · Prerna Khobragade</title>
+<meta name="description" content="A portable air-quality monitor on a Raspberry Pi Pico W with a custom PCB, a live web dashboard and WHO-based alerts.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<nav class="nav" aria-label="Main"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="mark">PK</span>Prerna Khobragade</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <ul id="menu"><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#research">Research</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+</div></nav>
+
+<main>
+<header class="article-head"><div class="wrap">
+  <div class="kicker">EE 344 Electronics Design Lab · team of 4 · Jan–Apr 2025</div>
+  <h1>A portable air-quality monitor</h1>
+  <p class="sub">Low-cost sensors, a custom PCB and a live dashboard: a device that tells you when the air is unsafe, using WHO guideline levels.</p>
+  <dl class="meta">
+    <div><dt>Board</dt><dd>Raspberry Pi Pico W</dd></div>
+    <div><dt>Sensors</dt><dd>PM2.5 particle sensor, DHT20, MQ135</dd></div>
+    <div><dt>Tools</dt><dd>KiCad, MicroPython, HTML/JS</dd></div>
+    <div><dt>Power</dt><dd>11 V battery, wireless</dd></div>
+  </dl>
+</div></header>
+
+<div class="wrap article">
+  <nav class="toc" aria-label="On this page">
+    <a href="#what">What it does</a><a href="#hardware">Hardware</a><a href="#data">Data path</a><a href="#lessons">Design notes</a>
+  </nav>
+  <div class="prose">
+    <h2 id="what">What it does</h2>
+    <p>The monitor measures fine particulate matter (PM2.5), temperature, humidity and volatile organic compounds. It computes an air-quality index and streams it to a web dashboard and a companion app. Precautionary alerts are based on WHO guideline levels. It runs from an 11 V battery, so it can be carried and tracked wirelessly.</p>
+
+    <h2 id="hardware">Hardware</h2>
+    <ul>
+      <li><b>Controller:</b> Raspberry Pi Pico W, chosen for on-board Wi-Fi.</li>
+      <li><b>Sensors:</b> a laser particle counter for PM2.5 (5-pin UART header), a DHT20 for temperature and humidity over I²C, and an MQ135 gas sensor for VOCs.</li>
+      <li><b>Local output and logging:</b> a 320×240 TFT display and an SD-card module.</li>
+      <li><b>Custom PCB in KiCad:</b> 0.1 µF decoupling at each IC, a ferrite bead on the supply, and screw terminals for the battery input, all in a 3D-printed enclosure.</li>
+    </ul>
+    <div class="callout"><b>Photos</b>Board and enclosure photos are coming soon.</div>
+
+    <h2 id="data">Data path</h2>
+    <p>Sensors are read on a fixed cycle on the Pico W. Each reading is turned into a sub-index and the worst one sets the AQI. The result is published to the dashboard over Wi-Fi and also written to the SD card, so a dropped connection doesn’t lose data.</p>
+
+    <h2 id="lessons">Design notes</h2>
+    <ul>
+      <li><b>Gas sensors need warm-up and a baseline.</b> The MQ135 reads differently until its heater stabilises. Readings should only be trusted after warm-up.</li>
+      <li><b>Humidity affects particle counts.</b> Optical PM sensors over-read in very humid air, which is one reason to log humidity next to PM2.5.</li>
+      <li><b>Supply noise shows up in analog readings.</b> Decoupling and a ferrite bead on the supply were added in the PCB revisions. The KiCad history has 13 saved revisions over the build.</li>
+    </ul>
+  </div>
+</div>
+<div class="wrap next"><a href="../index.html#projects">← All projects</a><a href="selec.html">Selec Controls internship →</a></div>
+</main>
+<footer><div class="wrap"><span>© <span data-year></span> Prerna Khobragade</span><a href="../index.html">Home</a></div></footer>
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>

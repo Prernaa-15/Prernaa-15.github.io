@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9 out of 10 is not yet better than 7 out of 10 · Prerna Khobragade</title>
+<meta name="description" content="Small-sample evaluation of robot policies: Wilson intervals, Fisher and McNemar tests, and a paired fixed-seed protocol.">
+<meta property="og:title" content="9 out of 10 is not yet better than 7 out of 10">
+<meta property="og:description" content="Small-sample evaluation of robot policies: Wilson intervals, Fisher and McNemar tests, and a paired fixed-seed protocol.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="mark">PK</span>Prerna Khobragade</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <ul id="menu"><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#research">Research</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#notes">Notes</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+</div></nav>
+<main id="main">
+<header class="article-head"><div class="wrap">
+  <div class="kicker">Note · Evaluation · December 2026</div>
+  <h1>9 out of 10 is not yet better than <em>7 out of 10</em></h1>
+  <p class="sub">A new model succeeds on 9 of 10 real-robot trials and the old one on 7 of 10. Here is what ten trials can and can’t tell you, and what I’d run before agreeing that the new model is better.</p>
+  
+</div></header>
+<div class="wrap article">
+  <nav class="toc" aria-label="On this page"><a href="#numbers">The numbers</a><a href="#say">What I’d say to the teammate</a><a href="#do">What I’d do before agreeing</a><a href="#practice">In practice</a></nav>
+  <div class="prose">
+<h2 id="numbers">The numbers</h2>
+<p>With ten trials each, the 95% Wilson intervals are wide and overlap almost entirely:</p>
+<table>
+  <tr><th>Model</th><th>Successes</th><th>95% interval</th></tr>
+  <tr><td>New</td><td>9 / 10</td><td>60% – 98%</td></tr>
+  <tr><td>Old</td><td>7 / 10</td><td>40% – 89%</td></tr>
+</table>
+<p>A one-sided Fisher exact test gives <b>p = 0.29</b>. With a flat prior on each success rate, the probability that the new model is truly better is about <b>0.84</b>. That’s encouraging, but nowhere near certain. To detect a real jump from 70% to 90% with 80% power, you need about <b>49 trials per model</b> when the trials are independent.</p>
+<pre><code>$ python -m miniarm.evalstats 9 10 7 10
+new 9/10 = 90%  95% CI 60%-98%
+old 7/10 = 70%  95% CI 40%-89%
+Fisher exact (one-sided) p = 0.29
+P(new better | data), uniform prior = 0.84
+trials per model to detect this gap with 80% power: 49</code></pre>
+
+<h2 id="say">What I’d say to the teammate</h2>
+<p>“It might be better, and it’s worth following up. But two extra successes in ten trials is within the noise. Before we switch, let’s run a comparison that can actually show the difference.”</p>
+
+<h2 id="do">What I’d do before agreeing</h2>
+<ol>
+  <li><b>Check that the two runs were comparable.</b> Same objects and start positions, same lighting, same calibration, same operator, same success definition. A model tested in the afternoon after a recalibration isn’t being compared with the morning’s model.</li>
+  <li><b>Pair the trials.</b> Fix a set of start conditions (seeds in sim, marked positions on the table) and run both models on every one, alternating the order. A paired test (McNemar) only counts the trials where the models disagree, so it needs far fewer trials than two independent batches.</li>
+  <li><b>Decide the number of trials first</b> and don’t stop early when the result looks good.</li>
+  <li><b>Read the failures, not just the count.</b> If the new model fails less often but more dangerously (it hits the table, drops the object), that matters more than the rate.</li>
+  <li><b>Check seed and checkpoint variance.</b> If two training seeds of the old model already differ by 20 points, a 20-point gap between models tells us little.</li>
+  <li><b>Use simulation to screen, hardware to confirm.</b> Hundreds of fixed-seed sim episodes give tight intervals cheaply. The real robot then confirms the ranking on a smaller paired set.</li>
+</ol>
+
+<h2 id="practice">In practice</h2>
+<p>In <a href="../projects/miniarm-lab.html">MiniArm-Lab</a>, every policy runs on the same 100 fixed start/target pairs, and each result is reported with its Wilson interval. When the identified-model controller beat the nominal one on the real arm, the paired test counted 75 episodes where only the new controller succeeded and 0 where only the old one did. That is the kind of evidence that justifies a switch.</p>
+  </div>
+</div>
+<div class="wrap next"><a href="../index.html">← Home</a><a href="units-frames-time.html">Units, frames and time →</a></div>
+</main>
+<footer><div class="wrap"><span>© <span data-year></span> Prerna Khobragade · Mumbai</span><a href="mailto:prernakhobragade52@gmail.com">prernakhobragade52@gmail.com</a></div></footer>
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>
