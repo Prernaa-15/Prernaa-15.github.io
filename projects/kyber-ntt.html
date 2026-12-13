@@ -29,7 +29,7 @@
   <dl class="meta"><div><dt>Role</dt><dd>Architecture and RTL for the NTT datapath</dd></div><div><dt>Algorithm</dt><dd>CRYSTALS-Kyber (ML-KEM)</dd></div><div><dt>Focus</dt><dd>Area, power, latency</dd></div><div><dt>Code</dt><dd>Private (lab project)</dd></div></dl>
 </header>
 <div class="article">
-  <nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#ntt">Why the NTT dominates</a><a href="#built">What I’m building</a><a href="#link">Why it matters for robotics</a></nav>
+  <nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#ntt">Why the NTT dominates</a><a href="#built">What I’m building</a><a href="#link">What carries over</a></nav>
   <div class="prose">
 <h2 id="problem">The problem</h2>
 <p>An implant such as a neural interface or a cardiac device has to authenticate and encrypt its radio link for a lifetime measured in years. Classical public-key schemes like RSA and ECC can be broken by a large quantum computer. CRYSTALS-Kyber, standardised by NIST as ML-KEM, is a lattice-based replacement. But a direct hardware implementation is too large and too power-hungry for a chip that runs from a tiny battery or harvested energy.</p>
@@ -45,8 +45,8 @@
   <li><b>Profiling.</b> Each architectural choice is measured for area, power and latency, so the trade-off is a curve rather than a guess.</li>
 </ul>
 
-<h2 id="link">Why it matters for robotics</h2>
-<p>The habits are the same ones a robotics data and evaluation team needs. Pick the metric before the design. Measure every variant the same way. Explain a trade-off with numbers. Reusing one small core many times on a schedule is also the mindset behind fitting a model onto an embedded robot.</p>
+<h2 id="link">What carries over</h2>
+<p>The habits carry over to any hardware or data team. Pick the metric before the design. Measure every variant the same way. Explain a trade-off with numbers. Reusing one small core many times on a schedule is also the mindset behind fitting any algorithm onto a small, power-limited device.</p>
 <div class="callout"><b>Code</b>This is an ongoing lab project, so the RTL isn’t public. I’m happy to walk through the architecture and results in an interview.</div>
   </div>
 </div>
