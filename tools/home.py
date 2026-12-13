@@ -115,10 +115,18 @@ EXPERIENCE = [
          text="Cleaned and analysed large datasets with Python, SQL and Excel; scraped and categorised "
               "venture-capital firms and reported findings for workforce planning.",
          chips=["Python", "SQL", "Excel"]),
+    dict(when="Oct — Dec 2023", title="Coordinator, Mood Indigo", org="IIT Bombay's cultural festival",
+         text="Coordinated part of Mood Indigo, the annual cultural festival of IIT Bombay, a year after "
+              "joining its organising team.",
+         chips=["Event operations", "Teamwork"]),
     dict(when="Sep 2023", title="XLR8 Mentor", org="Electronics & Robotics Club, IIT Bombay",
          text="Guided first-year teams through building line-following robots on Arduino: sensor calibration, "
               "motor control tuning and debugging.",
          chips=["Arduino", "Robotics"]),
+    dict(when="Nov — Dec 2022", title="Organizer, Techfest and Mood Indigo", org="IIT Bombay's technology and cultural festivals",
+         text="Organising-team member for both of IIT Bombay's flagship festivals in my first year: Techfest, its "
+              "science and technology festival, and Mood Indigo, its cultural festival.",
+         chips=["Event operations", "Teamwork"]),
 ]
 
 COURSES = [  # (icon, title, [(course, note)], wide)
