@@ -156,7 +156,7 @@ COURSES = [  # (icon, title, [(course, note)], wide)
         ("Product Management 101", "Learner's Space"), ("Managing Technological Innovation", ""),
         ("Organizational Behaviour & Implications for Management", ""), ("Concept Ideation in VR", "")], False),
     ("code", "Software", [
-        ("Full Stack Web Development", "Udemy")], False),
+        ("Full Stack Web Development", "Udemy"), ("Data Structures & Algorithms in Java", "Apna College")], False),
     ("book", "Humanities & beyond", [
         ("Professional Ethics", ""), ("Analytical Reading & Writing", ""), ("An Introduction to the City", ""),
         ("Bamboo Construction for Rural Infrastructure", ""), ("START programme in space science", "ISRO")], True),

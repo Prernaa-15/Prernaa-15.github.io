@@ -44,10 +44,10 @@
     <ul>
       <li><b>Controller:</b> Raspberry Pi Pico W, chosen for on-board Wi-Fi.</li>
       <li><b>Sensors:</b> a laser particle counter for PM2.5 (5-pin UART header), a DHT20 for temperature and humidity over I²C, and an MQ135 gas sensor for VOCs.</li>
+      <li><b>Our own PM2.5 sensor:</b> commercial particle sensors are the most expensive part, so we also built a low-cost one. A 650 nm laser lights the air stream, a BPW34 photodiode picks up the light scattered by particles, and a transimpedance amplifier (OPA2320) with a filter turns that tiny current into a voltage the ADC can read. The commercial counter is the reference for calibrating it.</li>
       <li><b>Local output and logging:</b> a 320×240 TFT display and an SD-card module.</li>
       <li><b>Custom PCB in KiCad:</b> 0.1 µF decoupling at each IC, a ferrite bead on the supply, and screw terminals for the battery input, all in a 3D-printed enclosure.</li>
     </ul>
-    <div class="callout"><b>Photos</b>Board and enclosure photos are coming soon.</div>
 
     <h2 id="data">Data path</h2>
     <p>Sensors are read on a fixed cycle on the Pico W. Each reading is turned into a sub-index and the worst one sets the AQI. The result is published to the dashboard over Wi-Fi and also written to the SD card, so a dropped connection doesn’t lose data.</p>
