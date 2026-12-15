@@ -57,8 +57,6 @@ TEMPLATE = """<!DOCTYPE html>
 </main>
 <footer class="page-foot">© <span data-year></span> Prerna Khobragade · <a href="mailto:prernakhobragade52@gmail.com">prernakhobragade52@gmail.com</a></footer>
 <script src="../assets/js/main.js?v=2" defer></script>
-<script src="../assets/js/volt.js" defer></script>
-<script src="../assets/js/miko-popup.js" defer></script>
 </body>
 </html>
 """

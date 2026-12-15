@@ -9,10 +9,10 @@ import html
 GH = "https://github.com/Prernaa-15"
 
 DOMAINS = [  # key, label
-    ("robotics", "Robotics"),
     ("aiml", "AI / ML & Data"),
     ("vlsi", "VLSI & Chips"),
     ("hardware", "Embedded & Hardware"),
+    ("robotics", "Robotics"),
     ("software", "Software"),
     ("finance", "Finance"),
     ("product", "Product"),
@@ -32,11 +32,11 @@ PROJECTS = [
               "per class, a weighted activity signal, threshold-and-sustain onset checks and onset/peak timers. "
               "Onsets found in 99.5% of 3,627 trials across 31 characters, 91.7% inside the expected window."),
     dict(title="Real-time inverter monitoring platform", year="2025", at="Selec Controls · internship",
-         featured=True, domains=["software", "product"], built=["React", "Tailwind", "Recharts", "MongoDB"],
+         featured=True, domains=["software", "product"], built=["React", "Node.js", "MongoDB", "Redis"],
          writeup="projects/selec.html", private=True, icon="dash",
-         desc="A web app for solar inverters across customer sites: live power curves and energy totals, plant and "
-              "device drill-down, map-based onboarding, alerts with remedies, and CSV reports, refreshed "
-              "automatically every 15 minutes instead of logged by hand."),
+         desc="Built with a fellow intern as a two-person team: a web app for solar inverters across customer sites, "
+              "with live power curves and energy totals, plant and device drill-down, map-based onboarding, alerts "
+              "with remedies and CSV reports, refreshed every 15 minutes instead of logged by hand."),
     dict(title="Sutra: cross-border payments product", year="2026", at="Product Management 101 · Learner's Space",
          featured=True, domains=["product", "finance"], built=["JTBD personas", "MoSCoW PRD", "Google Stitch", "React MVP"],
          writeup="projects/sutra.html", thumb="assets/img/sutra/thumb.jpg",
@@ -61,10 +61,10 @@ PROJECTS = [
               "recency-weighted Bayesian estimates of consultation time give each patient an expected wait "
               "with an 80% range. Error 9 min, against 21–28 min for simple rules."),
     # archive only
-    dict(title="TinyVLA: vision-language-action study", year="2026", at="Robot learning, built for the Miko roles",
-         domains=["robotics", "aiml"], built=["PyTorch", "MuJoCo", "LoRA"], repo=f"{GH}/tiny-vla"),
-    dict(title="MiniArm-Lab: sim-to-real for a robot arm", year="2026", at="Robotics systems, built for the Miko roles",
-         domains=["robotics", "aiml"], built=["MuJoCo", "SciPy", "PyTorch"], repo=f"{GH}/miniarm-lab"),
+    dict(title="TinyVLA: vision-language-action study", year="2026", at="Personal ML project",
+         domains=["aiml"], built=["PyTorch", "LoRA", "Fine-tuning"], repo=f"{GH}/tiny-vla"),
+    dict(title="MiniArm-Lab: sim-to-real for a robot arm", year="2026", at="Personal simulation project",
+         domains=["aiml"], built=["Python", "SciPy", "System ID"], repo=f"{GH}/miniarm-lab"),
     dict(title="Urban food-delivery analytics dashboard", year="2026", at="Big Data Handling · Learner's Space",
          domains=["aiml"], built=["PostgreSQL", "Power BI", "DAX"]),
     dict(title="Nifty 50 trend-following backtest", year="2025", at="Quant 101 · Finance Club",
@@ -72,6 +72,10 @@ PROJECTS = [
     dict(title="Standard cell library design and characterisation", year="2024", at="IIT Bombay · EE 671, team of 3",
          domains=["vlsi"], built=["NGSpice", "Magic", "Liberty", "LEF"],
          desc="Three cells matched to inverter-1x timing, DRC-clean and LVS-verified, characterised from PEX netlists."),
+    dict(title="PDLZW hardware data compressor", year="2024", at="IIT Bombay · EE 671, team project",
+         domains=["vlsi"], built=["Verilog", "FSM", "Testbench"],
+         desc="Lossless compression in hardware: four parallel dictionaries hold strings of one to four 4-bit "
+              "symbols, so the longest match is found in one step and sent as a 7-bit code."),
     dict(title="IITB-CPU: 16-bit multi-cycle processor", year="2024", at="IIT Bombay · EE 224, team of 4",
          domains=["vlsi", "hardware"], built=["VHDL", "ModelSim", "FPGA", "Python assembler"]),
     dict(title="Active noise cancellation in headphones", year="2024", at="IIT Bombay · EE 324",
@@ -107,10 +111,10 @@ EXPERIENCE = [
          chips=["Financial modelling", "Portfolio theory"]),
     dict(when="May — Jul 2025", title="Full-stack Web Developer Intern", org="Selec Controls, Navi Mumbai",
          href="projects/selec.html",
-         text="Built a real-time inverter monitoring platform over MongoDB and JSON device feeds, with automated "
-              "15-minute refresh, CSV export and defect flagging; traced the in-house PCB lifecycle from layout to "
-              "automated test.",
-         chips=["React", "Node.js", "MongoDB", "IoT data"]),
+         text="With one other intern, built a real-time inverter monitoring platform end to end: React front end, "
+              "Node.js and MongoDB backend with Redis caching, 15-minute refresh, alerts and CSV reports. I led the "
+              "dashboard, device-statistics and sign-in screens. Also traced the in-house PCB lifecycle.",
+         chips=["React", "Node.js", "MongoDB", "Team of 2"]),
     dict(when="Dec 2023 — Jan 2024", title="Data Analyst Intern", org="Smart HR Consultants, Mumbai",
          text="Cleaned and analysed large datasets with Python, SQL and Excel; scraped and categorised "
               "venture-capital firms and reported findings for workforce planning.",
@@ -167,7 +171,7 @@ SKILLS = [
     ("Finance & analytics", "Excel, Power BI, three-statement and DCF models, portfolio risk metrics"),
 ]
 
-NOTES = []  # robotics notes live on the /miko/ page
+NOTES = []
 
 # ------------------------------------------------------------------------------------------- icons
 I = {

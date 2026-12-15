@@ -25,11 +25,11 @@
   <a class="back" href="../index.html#projects"><span>←</span> All projects</a>
   <div class="kicker">Summer internship · Selec Controls Pvt. Ltd., Navi Mumbai · May–Jul 2025</div>
   <h1>A real-time <em>inverter monitoring</em> platform</h1>
-  <p class="sub">Solar inverters at many customer sites were logged by hand. I built a web platform that pulls their data on a schedule and shows live energy readings, trends, alerts and reports in one place.</p>
-  <dl class="meta"><div><dt>Role</dt><dd>Full-stack web developer</dd></div><div><dt>Stack</dt><dd>React, Tailwind CSS, Recharts, Google Maps API, Node.js, MongoDB</dd></div><div><dt>Data</dt><dd>JSON feeds from field inverters</dd></div><div><dt>Users</dt><dd>Customers and internal teams</dd></div></dl>
+  <p class="sub">Solar inverters at many customer sites were logged by hand. With one other intern, I built a web platform that pulls their data on a schedule and shows live energy readings, trends, alerts and reports in one place.</p>
+  <dl class="meta"><div><dt>Role</dt><dd>Full-stack web developer, team of 2</dd></div><div><dt>Stack</dt><dd>React, Tailwind CSS, Recharts, Google Maps API, Node.js, MongoDB, Redis</dd></div><div><dt>Data</dt><dd>JSON feeds from field inverters</dd></div><div><dt>Users</dt><dd>Customers and internal teams</dd></div></dl>
 </header>
 <div class="article">
-  <nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#built">What I built</a><a href="#how">How it was built</a><a href="#hardware">The hardware side</a><a href="#link">What I took from it</a></nav>
+  <nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#built">What we built</a><a href="#how">How it was built</a><a href="#hardware">The hardware side</a><a href="#link">What I took from it</a></nav>
   <div class="prose">
 <div class="bignum">
   <div><b>7 screens</b><span>dashboard, plant, inventory, alerts, reports, profile and settings, plus sign-up and log-in</span></div>
@@ -40,7 +40,8 @@
 <h2 id="problem">The problem</h2>
 <p>Selec’s solar inverters at customer sites reported readings as JSON, but nobody could see the fleet at a glance. Consumption was logged by hand, customers had no self-service view of their own plants, and faulty devices were noticed late.</p>
 
-<h2 id="built">What I built</h2>
+<h2 id="built">What we built</h2>
+<p>We were two interns and worked as a pair on the whole app, front end and back end, sitting together on most of it. Most commits went through my teammate’s account because I was new to Git then. The parts I led were the main dashboard, the hourly device-statistics page with its CSV export, and the sign-up, log-in and password-reset screens.</p>
 <ul>
   <li><b>Ingestion.</b> Device JSON feeds are stored in MongoDB with one consistent record shape across sites, then refreshed automatically every 15 minutes.</li>
   <li><b>Dashboard.</b> Current power, energy generated today, this week, this month and in total, the number of active and inactive devices, and an estimate of standard coal saved. A power curve (kW over the day) and energy bars (kWh by month) are drawn with Recharts.</li>
@@ -52,7 +53,7 @@
 </ul>
 
 <h2 id="how">How it was built</h2>
-<p>The front end is a React single-page app styled with Tailwind CSS, with Recharts for the charts and the Google Maps JavaScript API for plant locations. It reads from a Node.js service over MongoDB, which stores the inverter feeds. The code was developed in a shared Git repository with the team.</p>
+<p>The front end is a React single-page app styled with Tailwind CSS, with Recharts for the charts and the Google Maps JavaScript API for plant locations. It reads from a Node.js service over MongoDB, which stores the inverter feeds, with Redis caching so the charts update quickly. The code lives in a shared Git repository, developed through branches and pull requests.</p>
 
 <h2 id="hardware">The hardware side</h2>
 <p>I also visited the in-house PCB facility and traced the full hardware lifecycle: schematic and layout design, fabrication, automated testing, and the verification protocols that reject defective boards before final printing. Alongside the web work I studied how factories are automated: relay logic and PLCs, HMIs that let an operator change a set-point, SCADA for supervision and data logging, and variable-frequency drives for motors.</p>
@@ -66,7 +67,5 @@
 </main>
 <footer class="page-foot">© <span data-year></span> Prerna Khobragade · <a href="mailto:prernakhobragade52@gmail.com">prernakhobragade52@gmail.com</a></footer>
 <script src="../assets/js/main.js?v=2" defer></script>
-<script src="../assets/js/volt.js" defer></script>
-<script src="../assets/js/miko-popup.js" defer></script>
 </body>
 </html>

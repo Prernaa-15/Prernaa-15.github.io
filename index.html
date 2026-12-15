@@ -62,7 +62,7 @@
       <div><dt>Makerspace TA</dt><dd>16 first-years taught weekly; mentoring a robotic-arm capstone team</dd></div>
       <div><dt><a href="projects/finance.html">Finance &amp; quant</a></dt><dd>NCFM 82% · Quant 101 backtest · Nifty-50 ML model</dd></div>
       <div><dt><a href="projects/sutra.html">Product · Sutra</a></dt><dd>a fintech taken from user discovery to PRD to a live MVP</dd></div>
-      <div><dt><a href="#projects">Data science &amp; ML</a></dt><dd>neural-signal onset detection, market and wait-time models, robot-learning studies</dd></div>
+      <div><dt><a href="#projects">Data science &amp; ML</a></dt><dd>neural-signal onset detection, a stock-move predictor, a clinic wait-time model</dd></div>
       <div><dt><a href="#experience">Festivals &amp; clubs</a></dt><dd>Coordinator, Mood Indigo · Organizer, Techfest and Mood Indigo · XLR8 mentor</dd></div>
     </dl>
   </section>
@@ -79,7 +79,7 @@
   <section class="sec" id="projects" aria-labelledby="h-projects">
     <h2 id="h-projects">Selected projects</h2>
     <div class="body">
-      <div class="filters" role="group" aria-label="Filter projects by domain"><button type="button" data-filter="all" aria-pressed="true">All<small>18</small></button><button type="button" data-filter="robotics" aria-pressed="false">Robotics<small>4</small></button><button type="button" data-filter="aiml" aria-pressed="false">AI / ML &amp; Data<small>7</small></button><button type="button" data-filter="vlsi" aria-pressed="false">VLSI &amp; Chips<small>4</small></button><button type="button" data-filter="hardware" aria-pressed="false">Embedded &amp; Hardware<small>7</small></button><button type="button" data-filter="software" aria-pressed="false">Software<small>2</small></button><button type="button" data-filter="finance" aria-pressed="false">Finance<small>4</small></button><button type="button" data-filter="product" aria-pressed="false">Product<small>3</small></button></div>
+      <div class="filters" role="group" aria-label="Filter projects by domain"><button type="button" data-filter="all" aria-pressed="true">All<small>19</small></button><button type="button" data-filter="aiml" aria-pressed="false">AI / ML &amp; Data<small>7</small></button><button type="button" data-filter="vlsi" aria-pressed="false">VLSI &amp; Chips<small>5</small></button><button type="button" data-filter="hardware" aria-pressed="false">Embedded &amp; Hardware<small>7</small></button><button type="button" data-filter="robotics" aria-pressed="false">Robotics<small>2</small></button><button type="button" data-filter="software" aria-pressed="false">Software<small>2</small></button><button type="button" data-filter="finance" aria-pressed="false">Finance<small>4</small></button><button type="button" data-filter="product" aria-pressed="false">Product<small>3</small></button></div>
       <p class="filter-status" id="filter-status" aria-live="polite"></p>
       <ul class="projects" id="project-list">
 <li class="project lead" data-domains="vlsi hardware">
@@ -107,9 +107,9 @@
   <div class="p-body">
     <p class="meta">Selec Controls · internship · 2025</p>
     <h3><a href="projects/selec.html">Real-time inverter monitoring platform<span class="arrow" aria-hidden="true">→</span></a><span class="badge">Private code</span></h3>
-    <p class="desc">A web app for solar inverters across customer sites: live power curves and energy totals, plant and device drill-down, map-based onboarding, alerts with remedies, and CSV reports, refreshed automatically every 15 minutes instead of logged by hand.</p>
+    <p class="desc">Built with a fellow intern as a two-person team: a web app for solar inverters across customer sites, with live power curves and energy totals, plant and device drill-down, map-based onboarding, alerts with remedies and CSV reports, refreshed every 15 minutes instead of logged by hand.</p>
     
-    <ul class="tags" aria-label="Built with"><li>React</li><li>Tailwind</li><li>Recharts</li><li>MongoDB</li></ul>
+    <ul class="tags" aria-label="Built with"><li>React</li><li>Node.js</li><li>MongoDB</li><li>Redis</li></ul>
   </div>
 </li>
 <li class="project" data-domains="product finance">
@@ -180,7 +180,7 @@
 </li>
 <li class="entry">
   <p class="when">May — Jul 2025</p>
-  <div><h3><a href="projects/selec.html">Full-stack Web Developer Intern<span class="arrow" aria-hidden="true">→</span></a></h3><p class="org">Selec Controls, Navi Mumbai</p><p class="desc">Built a real-time inverter monitoring platform over MongoDB and JSON device feeds, with automated 15-minute refresh, CSV export and defect flagging; traced the in-house PCB lifecycle from layout to automated test.</p><ul class="tags"><li>React</li><li>Node.js</li><li>MongoDB</li><li>IoT data</li></ul></div>
+  <div><h3><a href="projects/selec.html">Full-stack Web Developer Intern<span class="arrow" aria-hidden="true">→</span></a></h3><p class="org">Selec Controls, Navi Mumbai</p><p class="desc">With one other intern, built a real-time inverter monitoring platform end to end: React front end, Node.js and MongoDB backend with Redis caching, 15-minute refresh, alerts and CSV reports. I led the dashboard, device-statistics and sign-in screens. Also traced the in-house PCB lifecycle.</p><ul class="tags"><li>React</li><li>Node.js</li><li>MongoDB</li><li>Team of 2</li></ul></div>
 </li>
 <li class="entry">
   <p class="when">Dec 2023 — Jan 2024</p>
@@ -212,15 +212,16 @@
 <tr data-domains="product finance"><td class="y">2026</td><td class="t">Sutra: cross-border payments product<span class="at-sub">Product Management 101 · Learner&#x27;s Space</span></td><td class="at">Product Management 101 · Learner&#x27;s Space</td><td class="w">JTBD personas, MoSCoW PRD, Google Stitch</td><td class="l"><a href="projects/sutra.html">Write-up <span aria-hidden="true">→</span></a></td></tr>
 <tr data-domains="finance aiml"><td class="y">2026</td><td class="t">Nifty-50 move predictor<span class="at-sub">Quant take-home, extended</span></td><td class="at">Quant take-home, extended</td><td class="w">Python, scikit-learn, NumPy</td><td class="l"><a href="https://github.com/Prernaa-15/nifty-move-predictor" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></td></tr>
 <tr data-domains="software aiml product"><td class="y">2026</td><td class="t">QueuePulse<span class="at-sub">Assignment, extended</span></td><td class="at">Assignment, extended</td><td class="w">Node.js, Hono, WebSocket</td><td class="l"><a href="https://github.com/Prernaa-15/queuepulse" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></td></tr>
-<tr data-domains="robotics aiml"><td class="y">2026</td><td class="t">TinyVLA: vision-language-action study<span class="at-sub">Robot learning, built for the Miko roles</span></td><td class="at">Robot learning, built for the Miko roles</td><td class="w">PyTorch, MuJoCo, LoRA</td><td class="l"><a href="https://github.com/Prernaa-15/tiny-vla" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></td></tr>
-<tr data-domains="robotics aiml"><td class="y">2026</td><td class="t">MiniArm-Lab: sim-to-real for a robot arm<span class="at-sub">Robotics systems, built for the Miko roles</span></td><td class="at">Robotics systems, built for the Miko roles</td><td class="w">MuJoCo, SciPy, PyTorch</td><td class="l"><a href="https://github.com/Prernaa-15/miniarm-lab" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></td></tr>
+<tr data-domains="aiml"><td class="y">2026</td><td class="t">TinyVLA: vision-language-action study<span class="at-sub">Personal ML project</span></td><td class="at">Personal ML project</td><td class="w">PyTorch, LoRA, Fine-tuning</td><td class="l"><a href="https://github.com/Prernaa-15/tiny-vla" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></td></tr>
+<tr data-domains="aiml"><td class="y">2026</td><td class="t">MiniArm-Lab: sim-to-real for a robot arm<span class="at-sub">Personal simulation project</span></td><td class="at">Personal simulation project</td><td class="w">Python, SciPy, System ID</td><td class="l"><a href="https://github.com/Prernaa-15/miniarm-lab" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></td></tr>
 <tr data-domains="aiml"><td class="y">2026</td><td class="t">Urban food-delivery analytics dashboard<span class="at-sub">Big Data Handling · Learner&#x27;s Space</span></td><td class="at">Big Data Handling · Learner&#x27;s Space</td><td class="w">PostgreSQL, Power BI, DAX</td><td class="l"><span class="na" aria-label="No public link">—</span></td></tr>
 <tr data-domains="vlsi hardware"><td class="y">2025–26</td><td class="t">Post-quantum security engine for implantable chips<span class="at-sub">IIT Bombay · Dual Degree Project</span></td><td class="at">IIT Bombay · Dual Degree Project</td><td class="w">CRYSTALS-Kyber, RTL, NTT</td><td class="l"><a href="projects/kyber-ntt.html">Write-up <span aria-hidden="true">→</span></a></td></tr>
 <tr data-domains="aiml hardware"><td class="y">2025</td><td class="t">Onset detection for a miniature brain–machine interface<span class="at-sub">IIT Bombay · EE 451 research</span></td><td class="at">IIT Bombay · EE 451 research</td><td class="w">Python, NumPy, SciPy</td><td class="l"><a href="projects/mibmi.html">Write-up <span aria-hidden="true">→</span></a></td></tr>
-<tr data-domains="software product"><td class="y">2025</td><td class="t">Real-time inverter monitoring platform<span class="at-sub">Selec Controls · internship</span></td><td class="at">Selec Controls · internship</td><td class="w">React, Tailwind, Recharts</td><td class="l"><a href="projects/selec.html">Write-up <span aria-hidden="true">→</span></a></td></tr>
+<tr data-domains="software product"><td class="y">2025</td><td class="t">Real-time inverter monitoring platform<span class="at-sub">Selec Controls · internship</span></td><td class="at">Selec Controls · internship</td><td class="w">React, Node.js, MongoDB</td><td class="l"><a href="projects/selec.html">Write-up <span aria-hidden="true">→</span></a></td></tr>
 <tr data-domains="hardware"><td class="y">2025</td><td class="t">Portable air-quality monitor<span class="at-sub">IIT Bombay · EE 344, team of 4</span></td><td class="at">IIT Bombay · EE 344, team of 4</td><td class="w">Raspberry Pi Pico W, KiCad, MicroPython</td><td class="l"><a href="projects/aqi-monitor.html">Write-up <span aria-hidden="true">→</span></a></td></tr>
 <tr data-domains="finance"><td class="y">2025</td><td class="t">Nifty 50 trend-following backtest<span class="at-sub">Quant 101 · Finance Club</span></td><td class="at">Quant 101 · Finance Club</td><td class="w">Excel, Moving averages, VaR</td><td class="l"><a href="projects/finance.html">Write-up <span aria-hidden="true">→</span></a></td></tr>
 <tr data-domains="vlsi"><td class="y">2024</td><td class="t">Standard cell library design and characterisation<span class="at-sub">IIT Bombay · EE 671, team of 3</span></td><td class="at">IIT Bombay · EE 671, team of 3</td><td class="w">NGSpice, Magic, Liberty</td><td class="l"><span class="na" aria-label="No public link">—</span></td></tr>
+<tr data-domains="vlsi"><td class="y">2024</td><td class="t">PDLZW hardware data compressor<span class="at-sub">IIT Bombay · EE 671, team project</span></td><td class="at">IIT Bombay · EE 671, team project</td><td class="w">Verilog, FSM, Testbench</td><td class="l"><span class="na" aria-label="No public link">—</span></td></tr>
 <tr data-domains="vlsi hardware"><td class="y">2024</td><td class="t">IITB-CPU: 16-bit multi-cycle processor<span class="at-sub">IIT Bombay · EE 224, team of 4</span></td><td class="at">IIT Bombay · EE 224, team of 4</td><td class="w">VHDL, ModelSim, FPGA</td><td class="l"><span class="na" aria-label="No public link">—</span></td></tr>
 <tr data-domains="hardware"><td class="y">2024</td><td class="t">Active noise cancellation in headphones<span class="at-sub">IIT Bombay · EE 324</span></td><td class="at">IIT Bombay · EE 324</td><td class="w">LF353 op-amps, Loop shaping, MATLAB</td><td class="l"><span class="na" aria-label="No public link">—</span></td></tr>
 <tr data-domains="robotics hardware"><td class="y">2024</td><td class="t">PID line-follower robot<span class="at-sub">IIT Bombay · EE 324</span></td><td class="at">IIT Bombay · EE 324</td><td class="w">AVR assembly, Spark V, IR sensors</td><td class="l"><span class="na" aria-label="No public link">—</span></td></tr>
@@ -269,7 +270,5 @@
   </footer>
 </main>
 <script src="assets/js/main.js?v=2" defer></script>
-<script src="assets/js/volt.js" defer></script>
-<script src="assets/js/miko-popup.js" defer></script>
 </body>
 </html>
